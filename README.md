@@ -2,7 +2,7 @@
 
 **Mevcut oyununu kurulum yapmadan incele. Yeni oyun fikrini oynanabilir bir prototipe dönüştür.**
 
-[0.2.0 paketini indir](https://github.com/orcunokan/rinplay/releases/download/v0.2.0/RinPlay-0.2.0.zip) · [SHA-256](https://github.com/orcunokan/rinplay/releases/download/v0.2.0/RinPlay-0.2.0.zip.sha256) · [Kurmadan incele](#kurmadan-incele) · [Kurulum](#kurulum) · [Komutlar](#komutlar) · [Örnek rapor](ornekler/yeniden-dene.md) · [Katkı](CONTRIBUTING.md) · [English](#english)
+[0.3.0 paketini indir](https://github.com/orcunokan/rinplay/releases/download/v0.3.0/RinPlay-0.3.0.zip) · [SHA-256](https://github.com/orcunokan/rinplay/releases/download/v0.3.0/RinPlay-0.3.0.zip.sha256) · [Kurmadan incele](#kurmadan-incele) · [Kurulum](#kurulum) · [Komutlar](#komutlar) · [Örnek rapor](ornekler/yeniden-dene.md) · [Katkı](CONTRIBUTING.md) · [English](#english)
 
 RinPlay, **Codex veya Claude Code** ile çalışan, özellikle mobil oyun ekipleri için geliştirilmiş bir açık kaynak araç setidir. Oyununu kendi motorunda geliştirmeye devam edersin. İlk incelemede nelerin çalıştığını, hangi kanıtların eksik olduğunu ve önce neyi iyileştirebileceğini görürsün. Projeyi değiştirmek istersen planlama, test ve geri alma adımlarını ayrıca başlatabilirsin.
 
@@ -22,7 +22,7 @@ node studio/kontrol.mjs --hedef "../Oyun" --incele
 
 Terminalde teknoloji işaretlerini, proje kurallarının ve testlerin konumlarını, yol haritasındaki açık kutucukların satırlarını ve doğrulanacak noktaları görürsün. Komut dosya yazmaz, betik veya test çalıştırmaz. [Kapsam ve sınırlar](studio/MEVCUT.md)
 
-**Kaynak dalındaki yenilikler** henüz 0.2.0 ZIP’inde yok. Komutun sonuna `--json` ekleyerek aynı incelemeyi yapılandırılmış olarak alabilirsin. Rapor kayıt ve yedekleme kodunu önce gösterir, atlama nedenlerini sayar ve açık kutucukların yanında `Open:`, `TODO` ve `☐` satırlarını tanır. Dosya adları inceleme için ipucudur. Hata doğrulaması ayrıca test gerektirir.
+Komutun sonuna `--json` ekleyerek aynı incelemeyi yapılandırılmış olarak alabilirsin. Rapor kayıt ve yedekleme kodunu önce gösterir, atlama nedenlerini sayar ve açık kutucukların yanında `Open:`, `TODO` ve `☐` satırlarını tanır. Dosya adları inceleme için ipucudur. Hata doğrulaması ayrıca test gerektirir.
 
 Daha ayrıntılı değerlendirme için RinPlay klasöründe Codex veya Claude Code’a **RinPlay ../Oyun projesini kurmadan incele. Ne çalışıyor, neler eksik, ilk neyi önerirsin?** yaz. Ajan ilgili belgeleri, oyuncu akışını, kodu ve testleri karşılaştırıp sohbette yanıtlar. Oyun klasörüne hiçbir şey kopyalaman gerekmez.
 
@@ -30,7 +30,7 @@ Daha ayrıntılı değerlendirme için RinPlay klasöründe Codex veya Claude Co
 
 Yalnız inceleme için yukarıdaki adımlar yeterli. Oyun içinde kısa komutları, kayıtlı planları ve onaylı değişiklikleri kullanmak istersen kuruluma geç.
 
-1. [Sürüm sayfasından](https://github.com/orcunokan/rinplay/releases/tag/v0.2.0) **RinPlay-0.2.0.zip** dosyasını indir. Ayrı bir yerde aç ve yalnızca **`RinPlay/`** klasörünü boş bir klasöre veya oyunun köküne koy. Hedefte aynı adlı klasör varsa birleştirme. Eski kayıtları ve yedekleri koru.
+1. [Sürüm sayfasından](https://github.com/orcunokan/rinplay/releases/tag/v0.3.0) **RinPlay-0.3.0.zip** dosyasını indir. Ayrı bir yerde aç ve yalnızca **`RinPlay/`** klasörünü boş bir klasöre veya oyunun köküne koy. Hedefte aynı adlı klasör varsa birleştirme. Eski kayıtları ve yedekleri koru.
 2. Kısa komutları o proje için bir kez bağla. Node.js 24 ile test edildi. Windows'ta **`RinPlay/BAGLA.cmd`** dosyasına çift tıkla veya oyun kökünde şu komutu çalıştır.
 
    ```sh
@@ -82,11 +82,17 @@ Testler bilgisayarındaki kullanıcı yetkileriyle çalışır. Güvendiğin tes
 
 [Karşılaştırma aracı](studio/RAPOR.md) kayıtlı ölçümleri kullanır. Başlangıç verisi yoksa veya koşullar farklıysa kazanç hesaplamaz. Cihaz ve sunucu ölçümleri ilgili oyunun test ortamını gerektirir.
 
+### Hangi seçeneği önce sınamalıyım?
+
+[Karar desteği](studio/PLAN.md) için oyun deposuna kurulum gerekmez. Her oyun için ZIP’i ayrı bir klasörde aç. İlk inceleme kayıt oluşturmaz. Planı ayrıca istediğinde ajan seçenekleri bu kopyada `RinPlay/docs/plan/v1/SECENEK.json` içinde hazırlayabilir. Aynı kopyada `node studio/kontrol.mjs --puanla v1` çalıştır.
+
+Kayıtlı bir planla `RinPlay puanla v1` alternatifleri kanıt ve emekle karşılaştırır. `RinPlay deney v1 S01` örneklem ihtiyacını veya cihaz ölçümünü, `RinPlay defter v1` tahminlerle sonuçları gösterir. Komutlar kayıtları okur, oyun dosyalarını değiştirmez ve canlı deney başlatmaz.
+
 ## RinPlay ne kadar hızlı?
 
-1.000 yapay varlık içeren örnekte proje işareti kökteyken tam tarama ortancası **1,615 ms**, hızlı tarama **0,077 ms** oldu. JSON çıktısı 843 bayttan 58 bayta indi. İşaret üç klasör aşağıdayken hızlı tarama sınırına ulaştı ve **belirsiz** sonucu verdi. Bu durumda hedef ayrıca doğrulanır.
+1.000 yapay varlık içeren örnekte proje işareti kökteyken tam tarama ortancası **1,761 ms**, hızlı tarama **0,081 ms** oldu. JSON çıktısı 843 bayttan 58 bayta indi. İşaret üç klasör aşağıdayken hızlı tarama sınırına ulaştı ve **belirsiz** sonucu verdi. Bu durumda hedef ayrıca doğrulanır.
 
-Bu sonuçlar 0.2.0 sürümünde macOS üzerinde 31 tekrarlı envanter taramasına aittir. Kurulumsuz raporun tamamı, oyun FPS’i ve sohbet süresi ölçülmedi. [Ölçüm yöntemi, p95 ve önceki sürümle karşılaştırma](PERFORMANCE.md)
+Bu sonuçlar 0.3.0 sürümünde macOS üzerinde 31 tekrarlı envanter taramasına aittir. Kurulumsuz raporun tamamı, oyun FPS’i ve sohbet süresi ölçülmedi. [Ölçüm yöntemi, p95 ve önceki sürümle karşılaştırma](PERFORMANCE.md)
 
 ## Katkı ve sürümler
 
@@ -110,7 +116,7 @@ Her anlamlı değişikliği **kısa bir Türkçe commit özetiyle** kaydet ve ke
 
 **Review an existing game without installing anything in its folder, or turn an idea into a playable prototype.**
 
-[Download 0.2.0](https://github.com/orcunokan/rinplay/releases/download/v0.2.0/RinPlay-0.2.0.zip) · [SHA-256](https://github.com/orcunokan/rinplay/releases/download/v0.2.0/RinPlay-0.2.0.zip.sha256) · [Review without installation](#review-without-installation) · [Sample report](ornekler/yeniden-dene.md) · [Contribute](CONTRIBUTING.md) · [Türkçe](#rinplay)
+[Download 0.3.0](https://github.com/orcunokan/rinplay/releases/download/v0.3.0/RinPlay-0.3.0.zip) · [SHA-256](https://github.com/orcunokan/rinplay/releases/download/v0.3.0/RinPlay-0.3.0.zip.sha256) · [Review without installation](#review-without-installation) · [Sample report](ornekler/yeniden-dene.md) · [Contribute](CONTRIBUTING.md) · [Türkçe](#rinplay)
 
 RinPlay is an open-source toolkit for **Codex and Claude Code**, designed especially for mobile game teams. Keep your existing engine. The initial review highlights working behavior, gaps in evidence and priorities. Planning, testing and rollback are separate steps.
 
@@ -130,7 +136,7 @@ node studio/kontrol.mjs --hedef "../Game" --incele
 
 The terminal report lists technology signals, locations of project rules and tests, open Markdown task references and questions to verify. It writes no files and runs no project scripts or tests. [Scope and limits](studio/MEVCUT.md)
 
-**Source updates** are not yet in the 0.2.0 ZIP. Append `--json` for a structured report. The review prioritizes save and backup code, counts skipped entries by reason and recognizes `Open:`, `TODO` and `☐` alongside Markdown checkboxes. File names guide inspection. Confirming a bug requires a separate test.
+Append `--json` for a structured report. The review prioritizes save and backup code, counts skipped entries by reason and recognizes `Open:`, `TODO` and `☐` alongside Markdown checkboxes. File names guide inspection. Confirming a bug requires a separate test.
 
 For a deeper review, open the RinPlay folder in Codex or Claude Code and ask **RinPlay ../Game projesini kurmadan incele.** The agent compares documentation, player flows, code and tests in chat. No files need to be copied into the game.
 
@@ -138,7 +144,7 @@ For a deeper review, open the RinPlay folder in Codex or Claude Code and ask **R
 
 The steps above are enough for a review. Install the package inside a game to use project shortcuts, saved plans and approved changes.
 
-1. Download **RinPlay-0.2.0.zip** from the [release page](https://github.com/orcunokan/rinplay/releases/tag/v0.2.0). Extract it separately. Copy just the **`RinPlay/`** folder into an empty directory or your existing game root. If that folder exists, keep the old records and backups intact. Do not merge installations.
+1. Download **RinPlay-0.3.0.zip** from the [release page](https://github.com/orcunokan/rinplay/releases/tag/v0.3.0). Extract it separately. Copy just the **`RinPlay/`** folder into an empty directory or your existing game root. If that folder exists, keep the old records and backups intact. Do not merge installations.
 2. Register the shortcuts once per game. Tested with Node.js 24. On Windows, double-click **`RinPlay/BAGLA.cmd`** or run this command from the game root.
 
    ```sh
@@ -190,11 +196,15 @@ Tests run with your account's permissions. Review test commands, keep an indepen
 
 The [report tool](studio/RAPOR.md) uses recorded measurements. It skips the delta if a baseline is missing or conditions differ. Device and server measurements require the game's own test environment.
 
+#### Which option should I test first?
+
+[Decision support](studio/PLAN.md) works outside the game repository. Extract a separate copy per game. The initial review creates no records. When you request a plan, the agent can prepare `RinPlay/docs/plan/v1/SECENEK.json` in that copy. With a recorded plan, run `node studio/kontrol.mjs --puanla v1` to rank options by evidence and effort. Use `--deney v1 S01` for sample requirements or repeated device measurements and `--defter v1` to compare predictions with outcomes. These commands only read local records. They never start live experiments or change the game.
+
 ### How fast is RinPlay?
 
-With 1,000 synthetic assets and the project marker at the root, median scan time was **1.615 ms** for the full scan and **0.077 ms** for the quick scan. JSON output decreased from 843 to 58 bytes. Three levels down, the quick scan reached its limit and returned **uncertain**, requiring further inspection.
+With 1,000 synthetic assets and the project marker at the root, median scan time was **1.761 ms** for the full scan and **0.081 ms** for the quick scan. JSON output decreased from 843 to 58 bytes. Three levels down, the quick scan reached its limit and returned **uncertain**, requiring further inspection.
 
-The benchmark covers 31 inventory scans per case on macOS with version 0.2.0. It excludes the complete review report, game FPS and chat latency. [Method, p95 and previous version comparison](PERFORMANCE.md)
+The benchmark covers 31 inventory scans per case on macOS with version 0.3.0. It excludes the complete review report, game FPS and chat latency. [Method, p95 and previous version comparison](PERFORMANCE.md)
 
 ### Contributions and releases
 

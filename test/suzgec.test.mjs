@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-function fixture(t,{after='',remove=true,permit=true}={}) {
+function fixture(t,{after='',limits={},remove=true,permit=true}={}) {
   const base = realpathSync(tmpdir())
   const root = mkdtempSync(join(base,'rinplay-flow-'))
   t.after(()=>{
@@ -33,7 +33,7 @@ function fixture(t,{after='',remove=true,permit=true}={}) {
   const area = 'RinPlay/.alan/v1/R01/'
   const docs = 'RinPlay/docs/plan/v1/'
   const candidate = area+'aday/'
-  const step = {id:'R01',type:'change',evidence:'x',action:'x',risk:'x',stop:'x',benefit:'x',test:'x',keep:'x',rollback:'x',
+  const step = {...limits,id:'R01',type:'change',evidence:'x',action:'x',risk:'x',stop:'x',benefit:'x',test:'x',keep:'x',rollback:'x',
     files:['a.txt','new.txt','same.txt',...(remove ? ['old.txt']:[])],brand:false,blockers:[],command:check,
     remove:remove ? ['old.txt']:[]}
   write('a.txt','original')
@@ -243,4 +243,13 @@ test('quick classification stops before reading unrelated subtrees',t=>{
   const full = f.run(0,f.cli,'--envanter')
   assert.equal(JSON.parse(quick).kind,'existing')
   assert.ok(quick.length < full.length / 2)
+})
+
+test('approved output limit applies to game tests and default overflow rolls back',t=>{
+  for (const limits of [{},{timeoutSeconds:300,outputMiB:2}]) {
+    const f=fixture(t,{limits,after:"process.stdout.write('x'.repeat(1200000))"})
+    f.prepare()
+    f.apply(limits.outputMiB ? 0 : 1)
+    assert.equal(f.read('a.txt'),limits.outputMiB ? 'changed':'original')
+  }
 })

@@ -92,18 +92,18 @@ function verifyInputs(ctx,changes) {
   }
 }
 
-function test(command,cwd,dir,phase) {
+function test({command,timeoutSeconds=120,outputMiB=1},cwd,dir,phase) {
   const temp = folder(dir,'gecici/'+phase)
   const [program,...args] = command
   const start = performance.now()
   const result = spawnSync(program === 'node' ? process.execPath : program,args,{
-    cwd,windowsHide:true,shell:false,timeout:120000,maxBuffer:1024*1024,
+    cwd,windowsHide:true,shell:false,timeout:timeoutSeconds*1000,maxBuffer:outputMiB*1024*1024,
     env:{...process.env,TMP:temp,TEMP:temp,TMPDIR:temp,RINPLAY_PHASE:phase},
     stdio:['ignore','pipe','pipe']
   })
   const durationMs = Math.round((performance.now()-start)*100)/100
   const passed = !result.error && !result.signal && result.status === 0
-  put(dir,'TEST-'+phase+'.json',{phase,passed,durationMs,exit:result.status,date:new Date().toISOString()})
+  put(dir,'TEST-'+phase+'.json',{phase,passed,durationMs,timeoutSeconds,outputMiB,exit:result.status,date:new Date().toISOString()})
   need(passed,phase+' testi geçmedi. Çıkış '+(result.status ?? 'alınamadı'))
 }
 function logData(dir) {
@@ -158,7 +158,7 @@ function apply(area,v,id,ctx,review,args) {
   const candidate = folder(dir,'aday')
   const changes = candidateChanges(candidate,ctx)
   const attempt = folder(dir,'deneme/'+randomUUID())
-  test(ctx.step.command,candidate,attempt,'aday')
+  test(ctx.step,candidate,attempt,'aday')
   need(same(candidateChanges(candidate,ctx),changes),'Test adayı değiştirdi.')
   const backup = folder(dir,'yedek')
   const original = folder(dir,'asil')
@@ -174,7 +174,7 @@ function apply(area,v,id,ctx,review,args) {
     if (after) copy(candidate,project,file,after)
   }
   verifyChanges(changes,'after')
-  test(ctx.step.command,project,attempt,'oyun')
+  test(ctx.step,project,attempt,'oyun')
   verifyChanges(changes,'after')
   verifyInputs(ctx,changes)
   put(dir,'GECTI.json',{date:new Date().toISOString(),attempt:attempt.slice(dir.length+1)})

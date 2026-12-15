@@ -4,6 +4,8 @@ RinPlay'in kullanıcılara ve katkı verenlere yansıyan değişikliklerini bura
 
 ## Yayımlanmamış
 
+## [0.3.0](https://github.com/orcunokan/rinplay/releases/tag/v0.3.0) · 2026-12-15
+
 ### Düzeltildi
 
 - iOS görsellerindeki @2x ve @3x gibi ölçek ekleri tek başına hassas dosya uyarısı oluşturmaz.
@@ -12,7 +14,14 @@ RinPlay'in kullanıcılara ve katkı verenlere yansıyan değişikliklerini bura
 
 ### Eklendi
 
+- Olumsuz A/B sonucu diğer kanıtların önüne geçer. Az tekrarlı, çakışan veya ortancası iyileşirken p95’i kötüleşen ölçümler kararsız kalır.
+- `--puanla`, `--deney` ve `--defter` ile kanıta dayalı karşılaştırma, sürüm uyumu, örneklem hesabı, tekrarlı ölçümler ve tahminlerin takibi. [Karar rehberi](studio/PLAN.md)
+- Onaylı testlerde adım başına süre ve çıktı sınırı ayarlanabilir. Varsayılanlar 120 saniye ve akış başına 1 MiB.
 - `--incele --json` çıktısı, atlama nedenleri, maskeli klasör örnekleri, `.claude/rules` varlık kontrolü ve macOS üzerinde otomatik testler.
+
+### Geçiş
+
+Kurulumsuz kullanımda yeni ZIP’i ayrı bir dizinde aç. Var olan paket klasörünü silme veya üzerine yazma. Eski planlar için seçenek bağlantısı zorunlu değildir. Her oyunun yerel karar kayıtlarını ayrı tut. Flutter bağımlılıklarını hazırlayan tam proje kopyası bu sürümde yok.
 
 ## [0.2.0](https://github.com/orcunokan/rinplay/releases/tag/v0.2.0) · 2026-12-15
 

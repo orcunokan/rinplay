@@ -173,3 +173,151 @@ test('only validate dependencies for the selected step',t=>{
   check(0,'R01')
   check(1,'R02')
 })
+
+function choices(t) {
+  const f = fixture(t)
+  const range = {low:1,base:2,high:3}
+  const gates = {dataLoss:false,privacy:'ok',childSafety:'ok',store:'ok',compat:'ok'}
+  const one = {id:'S01',name:'A',impact:range,reach:2,effort:range,gates,evidence:['K0012'],expected:'Fayda',test:'Görev'}
+  const two = {...one,id:'S02',name:'B',evidence:[],effort:{low:1,base:1,high:1}}
+  const input = {version:'v1',problem:'Görev',options:[one,two,{id:'S00',name:'Koru'}]}
+  f.write(f.docs+'KANIT.jsonl',{id:'K0012',kind:'listing',subject:'Örnek',summary:'Gözlem',ref:'docs/NOT.md',seen:'2026-01-01'})
+  f.write(f.docs+'NOT.md','Gözlem')
+  const save = () => f.record('SECENEK.json',input)
+  const query = (flag='--puanla',...args) => JSON.parse(f.run(0,flag,'v1',...args,'--json'))
+  save()
+  return {...f,one,two,input,save,query}
+}
+
+test('ranking is deterministic, evidence-backed and prioritizes eligible critical risks',t=>{
+  const {one,two,input,save,query} = choices(t)
+  const result = query()
+  assert.deepEqual(query(),result)
+  assert.equal(result.first,'S02')
+  assert.match(result.warnings.join(' '),/Belirgin fark yok/)
+  assert.deepEqual(result.ranked.map(r=>r.confidence).sort(),[.2,.4])
+  assert.equal(result.ranked.find(r=>r.id==='S01').high,3*2*.4)
+  one.gates = {...one.gates,dataLoss:true}
+  two.reach = 5
+  input.options.pop()
+  save()
+  assert.equal(query().first,'S01')
+  assert.match(query().warnings[0],/S00/)
+  one.gates.privacy = 'blocked'
+  save()
+  assert.equal(query().first,'S02')
+  two.gates.compat='migration'
+  save()
+  assert.equal(query().first,null)
+})
+
+test('invalid ranges, unknown evidence and self-assigned confidence fail closed',t=>{
+  const {one,save,run} = choices(t)
+  for (const change of [{confidence:1},{evidence:['K9']},{impact:{low:4,base:3,high:5}}]) {
+    const original = {...one}
+    Object.assign(one,change)
+    save()
+    run(1,'--puanla','v1')
+    delete one.confidence
+    Object.assign(one,original)
+  }
+})
+
+test('linked approvals bind the compatibility matrix, problem and evidence notes',t=>{
+  const {step,plan,one,save,check,record,match,write,docs} = choices(t)
+  step.option='S01'
+  record('PLAN.json',plan)
+  check(1,'R01')
+  one.compatibility={type:'save',oldNew:'pass',newOld:'pass',newNew:'pass',reconnect:'fail'}
+  save()
+  check(1,'R01')
+  one.compatibility.reconnect='pass'
+  save()
+  record('ONAY-R01.json',match())
+  check(0,'R01')
+  write(docs+'NOT.md','Yeni gözlem')
+  check(1,'R01')
+})
+
+test('experiment ledger counts only conclusive current results',t=>{
+  const {one,save,query,run,record} = choices(t)
+  one.experiment={type:'ab',metric:'D1',baseline:.30,target:.33,available:8000,privacy:'ok'}
+  save()
+  const [prediction]=query('--deney','S01').results
+  assert.equal(prediction.required,3763)
+  const result={a:{n:200,hits:60},b:{n:200,hits:70},complete:true,randomized:true,guardrails:true}
+  const store=()=>record('DENEY-S01.json',{fingerprint:prediction.fingerprint,result})
+  store()
+  assert.equal(query('--defter').resolved,0)
+  Object.assign(result,{a:{n:4000,hits:1200},b:{n:4000,hits:1320}})
+  store()
+  assert.equal(query('--defter').hits,1)
+  assert.match(run(0,'--deney','v1','S01'),/%95 aralık/)
+  one.experiment.target=.34
+  save()
+  run(1,'--defter','v1')
+})
+
+test('test limits are bounded and part of approval',t=>{
+  const {record,match,plan,step,check}=fixture(t)
+  const approval=match()
+  record('ONAY-R01.json',approval)
+  step.timeoutSeconds=300
+  record('PLAN.json',plan)
+  check(1,'R01')
+  delete step.timeoutSeconds
+  for (const limits of [{timeoutSeconds:0},{timeoutSeconds:1801},{timeoutSeconds:30,outputMiB:17},{outputMiB:1.5}]) {
+    record('PLAN.json',{...plan,steps:[{...step,id:'R03',...limits}]})
+    record('RAPOR.md','# R03')
+    check(1,'R03')
+  }
+})
+
+test('local test weight reflects repetition and verified aggregate outcomes',t=>{
+  const {write,docs,query} = choices(t)
+  const row={id:'K0012',kind:'test',subject:'Örnek',summary:'Gözlem',ref:'docs/NOT.md',seen:'2026-01-01'}
+  function confidence() {
+    write(docs+'KANIT.jsonl',row)
+    return query().ranked.find(r=>r.id==='S01').confidence
+  }
+  assert.equal(confidence(),.6)
+  row.repetitions=3
+  assert.equal(confidence(),.8)
+  row.experiment={type:'ab',metric:'D1',baseline:.30,target:.33,privacy:'ok'}
+  row.result={a:{n:4000,hits:1200},b:{n:4000,hits:1320},complete:true,randomized:true,guardrails:false}
+  assert.equal(confidence(),.2)
+  row.result.guardrails=true
+  assert.equal(confidence(),1)
+})
+
+test('a negative local A/B result overrides stronger evidence in either order',t=>{
+  const {one,write,docs,save,query,run}=choices(t)
+  const test={id:'K0012',kind:'test',subject:'Örnek',summary:'Test',ref:'docs/NOT.md',seen:'2026-01-01',repetitions:3}
+  const negative={...test,id:'K0013',experiment:{type:'ab',metric:'D1',baseline:.30,target:.33,privacy:'ok'},
+    result:{a:{n:4000,hits:1200},b:{n:4000,hits:1000},complete:true,randomized:true,guardrails:true}}
+  write(docs+'KANIT.jsonl',[test,negative].map(r=>JSON.stringify(r)).join('\n'))
+  one.reach=4
+  one.impact={low:3,base:4,high:5}
+  for (const evidence of [['K0012','K0013'],['K0013','K0012']]) {
+    one.evidence=evidence
+    save()
+    const report=query()
+    const row=report.ranked.find(r=>r.id==='S01')
+    assert.equal(row.confidence,.2)
+    assert.equal(row.score,1.6)
+    assert.equal(report.first,'S02')
+    assert.match(report.warnings.join(' '),/K0013/)
+    assert.match(run(0,'--puanla','v1'),/Olumsuz A\/B/)
+  }
+})
+
+test('a completed negative experiment blocks the option but remains in the ledger',t=>{
+  const {one,save,query,record}=choices(t)
+  one.experiment={type:'ab',metric:'D1',baseline:.30,target:.33,privacy:'ok'}
+  save()
+  const [{fingerprint}]=query('--deney','S01').results
+  record('DENEY-S01.json',{fingerprint,result:{a:{n:4000,hits:1200},b:{n:4000,hits:1000},complete:true,randomized:true,guardrails:true}})
+  assert.ok(query().ranked.find(r=>r.id==='S01').blocked.length)
+  assert.equal(query('--defter').resolved,1)
+  assert.equal(query('--defter').hits,0)
+})

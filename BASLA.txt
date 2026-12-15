@@ -30,6 +30,10 @@ KISA KOMUTLAR
    RinPlay incele
    RinPlay devam
    RinPlay durum
+   Kayıtlı plan varsa seçenekleri ve ölçümleri oku (studio/PLAN.md §4)
+   RinPlay puanla v1
+   RinPlay deney v1 S01
+   RinPlay defter v1
    RinPlay karşılaştır v1 R01
    RinPlay yardım
 

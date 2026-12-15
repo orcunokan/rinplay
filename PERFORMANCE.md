@@ -1,4 +1,17 @@
-# RinPlay 0.2.0 tarama ölçümü
+# RinPlay 0.3.0 tarama ölçümü
+
+15 Aralık 2026 · macOS arm64, Darwin 25.5.0 · Node.js 24.24.0 · 5 ısınma ve 31 ölçüm
+
+| Proje işareti | Tarama | Sonuç | 0.2.0 ortanca / p95 (ms) | 0.3.0 ortanca / p95 (ms) | JSON (bayt) |
+| --- | --- | --- | ---: | ---: | ---: |
+| Kökte | Tam | `existing` | 1,615 / 4,939 | 1,761 / 2,264 | 843 |
+| Kökte | Hızlı | `existing` | 0,077 / 0,124 | 0,081 / 0,124 | 58 |
+| Üç dizin aşağıda | Tam | `existing` | 1,606 / 2,010 | 1,551 / 1,748 | 858 |
+| Üç dizin aşağıda | Hızlı | `uncertain` | 0,710 / 0,839 | 0,684 / 0,813 | 213 |
+
+Önceki sürümün aynı ortamdaki kayıtlı sonuçlarıyla karşılaştırıldığında kökteki tarama ortancaları yükseldi, iç dizindekiler düştü. Bu değerler betimleyici ölçümlerdir. 31 tekrar ile p95 iyileşmesi kararı verilmez.
+
+## RinPlay 0.2.0 tarama ölçümü
 
 15 Aralık 2026 · macOS arm64, Darwin 25.5.0 · Node.js 24.24.0 · Her satır ve sürüm için 31 ölçüm
 
