@@ -150,6 +150,28 @@ test('registration is opt-in, repeatable and does not turn a fresh project into 
   assert.equal(JSON.parse(run('kontrol',['--envanter'])).kind, 'empty')
 })
 
+test('the previous shortcuts remain usable without rewriting the game',t=>{
+  const {project,root,add,install,run} = fixture(t)
+  install()
+  const previous = new Map()
+  for (const [base,template] of [['.agents','SKILL.md'],['.claude','claude.md']]) {
+    const location = base+'/skills/rinplay/SKILL.md'
+    const current = readFileSync(join(root,'studio/giris',template),'utf8')
+    const old = current.slice(0,current.indexOf('\n\nİlk incelemede')+1).replace(/\n/g,'\r\n')
+    assert.match(old,/RinPlay\/AGENTS.md/)
+    add(location,old)
+    previous.set(location,old)
+  }
+  run('rehber',['--kontrol'])
+  run('bagla',['--ekle'])
+  assert.equal(JSON.parse(run('kontrol',['--envanter'])).kind,'empty')
+  for (const [file,old] of previous) assert.equal(readFileSync(join(project,file),'utf8'),old)
+  add('.agents/skills/rinplay/SKILL.md',previous.get('.agents/skills/rinplay/SKILL.md')+'custom')
+  run('rehber',['--kontrol'],2)
+  run('bagla',['--ekle'],1)
+  assert.equal(JSON.parse(run('kontrol',['--envanter'])).kind,'uncertain')
+})
+
 test('a conflict on the second registration prevents either write', t => {
   const {project, add, install, run} = fixture(t)
   install()

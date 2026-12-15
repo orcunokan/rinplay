@@ -1,5 +1,6 @@
 // Mirror a project skill's small discovery header and point Claude at its canonical body.
 // Only handles the simple two-field format described in UYGULAMA.md.
+// The read-only review runs without these optional game-specific skills.
 import { existsSync, lstatSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { project as root } from './yollar.mjs'

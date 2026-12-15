@@ -1,6 +1,6 @@
 # RinPlay için tasarım ve teknik uygulama
 
-Yeni oyunda fikir sonrası, mevcut oyunda [MEVCUT.md](MEVCUT.md) kapsamıyla ilgili bölümleri uygula. `docs/` ve `studio/` yolları paket köküne, oyun kaynakları, Git ve proje becerileri oyun köküne göredir. Mevcut oyunun dosyalarını değiştiren veya proje araçlarını çalıştıran adımlar için ilgili [plan onayı](PLAN.md) gerekir. RinPlay'in salt okunur kontrolleri ve güvenli paket içi raporlama inceleme kapsamındadır. Her oyunu kendi amaçları, teknolojisi ve cihazlarıyla değerlendir.
+Yeni oyunda fikir sonrası, mevcut oyunda [MEVCUT.md](MEVCUT.md) kapsamıyla ilgili bölümleri uygula. `docs/` ve `studio/` yolları paket köküne, oyun kaynakları, Git ve proje becerileri oyun köküne göredir. Mevcut oyunun dosyalarını değiştiren veya proje araçlarını çalıştıran adımlar için ilgili [plan onayı](PLAN.md) gerekir. İlk incelemede sonuçları yalnız sohbette ver. Bu rehberdeki kayıt, beceri oluşturma ve Git işlemlerini kurulumsuz incelemede uygulama. Her oyunu kendi amaçları, teknolojisi ve cihazlarıyla değerlendir.
 
 ## 1. GitHub ve proje sınırı
 

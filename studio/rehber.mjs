@@ -2,15 +2,15 @@
 import { readFileSync, statSync } from 'node:fs'
 import { assess } from './sonuc.mjs'
 import { packageRoot, project, portable, release, localFile } from './yollar.mjs'
-import { inventory } from './envanter.mjs'
+import { inventory, matchesRegistration } from './envanter.mjs'
 
 function registration(base, template) {
   try {
     const path = localFile(project,base+'/skills/rinplay/SKILL.md')
     if (!path) return 'eksik'
     if (statSync(path).size > 32768) return 'farklı'
-    const text = path => readFileSync(path,'utf8').replace(/\r\n/g,'\n')
-    return text(path) === text(localFile(packageRoot,'studio/giris/'+template)) ? 'eşleşiyor' : 'farklı'
+    const expected = readFileSync(localFile(packageRoot,'studio/giris/'+template))
+    return matchesRegistration(readFileSync(path),expected) ? 'eşleşiyor' : 'farklı'
   } catch { return 'doğrulanamadı' }
 }
 

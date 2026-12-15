@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { inventory } from '../studio/envanter.mjs'
+import { inventory, reviewInventory } from '../studio/envanter.mjs'
 
 function fixture(t) {
   const base = realpathSync(tmpdir())
@@ -38,6 +38,19 @@ test('RinPlay files and isolated, exact skill pointers do not count as a game', 
   add('.claude/skills/rinplay/SKILL.md', 'claude')
   add('.agents/skills/other/SKILL.md')
   assert.equal(scan().kind, 'uncertain')
+})
+
+test('independent review keeps game rules and tests separate from an installed package',t=>{
+  const {project,add} = fixture(t)
+  add('CLAUDE.md')
+  add('test/play.test.js')
+  add('RinPlay/AGENTS.md')
+  add('RinPlay/test/review.test.js')
+  add('RinPlay/docs/STATE.md')
+  const {evidence} = reviewInventory(project,{roots:/^package\.json$/,rules:/^CLAUDE\.md$/})
+  assert.deepEqual(evidence.rules,['CLAUDE.md'])
+  assert.deepEqual(evidence.tests,['test/play.test.js'])
+  assert.deepEqual(evidence.docs,['CLAUDE.md'])
 })
 
 test('source layout ignores only package entries', t => {

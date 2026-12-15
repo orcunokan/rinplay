@@ -27,7 +27,7 @@ function main([action,key,...paths]) {
     console.log('Odak kaydedildi • '+items.length)
     return
   }
-  need(record,'Kaydedilmiş kapsam yok. Önce ilgili dosyaları incele.')
+  need(record,'Kaydedilmiş kapsam yok. Salt okunur inceleme odak kaydı oluşturmaz.')
   const changed = []
   for (const [path,old] of record.items) {
     const next = stamp(path)

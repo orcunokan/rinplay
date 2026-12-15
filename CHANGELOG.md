@@ -4,9 +4,19 @@ RinPlay'in kullanıcılara ve katkı verenlere yansıyan değişikliklerini bura
 
 ## Yayımlanmamış
 
+## [0.2.0](https://github.com/orcunokan/rinplay/releases/tag/v0.2.0) · 2026-12-15
+
 ### Eklendi
 
-- Kurulumsuz ön inceleme ile teknoloji, proje kuralları, açık görevler ve test izleri görünür. İlk değerlendirme kayıt açmadan sohbette tamamlanır. [İnceleme rehberi](studio/MEVCUT.md)
+- `node studio/kontrol.mjs --hedef "../Oyun" --incele` ile kurulum yapmadan teknoloji işaretlerini, proje kurallarını, açık görevleri ve test dosyalarını bulabilirsin. Araç proje komutlarını çalıştırmaz. [İnceleme rehberi](studio/MEVCUT.md)
+
+### Değişti
+
+- İlk inceleme sohbette tamamlanır. Ajan çalışan davranışları, doğrulanmış eksikleri ve bilinmeyenleri ayırır. Kayıtlı uygulama planı için kurulu pakette ayrıca `RinPlay uygulama planı hazırla` yaz.
+
+### Geçiş
+
+- Yalnız incelemek için yeni paketi oyunun dışında aç. Mevcut 0.1.0 kurulumunu değiştirmen gerekmez. Kurulu paketi yenileyeceksen önce aktif işi kapat ve özel kayıtlarını koru. Yeni paketi ayrı kopyada dene. Değiştirilmemiş 0.1.0 kısayolları tanınır. Özel bağlantıların üzerine yazılmaz.
 
 ## [0.1.0](https://github.com/orcunokan/rinplay/releases/tag/v0.1.0) · 2026-12-15
 

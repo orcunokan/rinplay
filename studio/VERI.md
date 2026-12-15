@@ -1,6 +1,6 @@
 # RinPlay kanıt ve karar kaydı
 
-Bu dosya ajana yöneliktir. Kullanıcıdan JSON hazırlamasını isteme. Dosyaları yalnızca ilgili aşamada, UTF-8 olarak RinPlay paket kökündeki docs/ dizininde üret. Başlangıçta hazır veri veya onay yoktur. Ham yorum, ad, hesap bilgisi, tanımlayıcı içeren ekran görüntüsü ya da erişim anahtarı kaydetme. Anonim, gerekli ve kısa notlarla çalış. Oyunun kendi docs/ dizini yalnızca bilgi kaynağıdır. Yeni oyun brifi ve prototip onayı bu belgede tanımlanır. Mevcut oyun raporu ve adım onayları için [PLAN.md](PLAN.md) geçerlidir. Onaylar birbirinin yerine geçmez.
+Bu dosya ajana yöneliktir. Kullanıcıdan JSON hazırlamasını isteme. Dosyaları yalnızca ilgili aşamada, UTF-8 olarak RinPlay paket kökündeki docs/ dizininde üret. Başlangıçta hazır veri veya onay yoktur. Ham yorum, ad, hesap bilgisi, tanımlayıcı içeren ekran görüntüsü ya da erişim anahtarı kaydetme. Anonim, gerekli ve kısa notlarla çalış. Oyunun kendi docs/ dizini yalnızca bilgi kaynağıdır. Yeni oyun brifi ve prototip onayı bu belgede tanımlanır. Mevcut oyunun ilk incelemesinde [MEVCUT.md](MEVCUT.md) uyarınca kanıtları yalnız sohbette göster. Aşağıdaki dosyaları oluşturma. Ayrıca istenen uygulama planı ve adım onayları için [PLAN.md](PLAN.md) geçerlidir. Onaylar birbirinin yerine geçmez.
 
 ## 1. KANIT.jsonl
 

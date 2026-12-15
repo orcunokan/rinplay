@@ -20,7 +20,7 @@ export function checkPlan(version, id, brandReview, approved) {
   const report = readDoc(base + 'RAPOR.md')
   const raw = readDoc(base + 'PLAN.json')
   if (!report || !raw) {
-    console.log('İNCELEME • Rapor veya plan henüz hazır değil.')
+    console.log('PLAN • Kayıtlı rapor veya plan bulunamadı. İlk inceleme sohbette kalır.')
     return 2
   }
   const versions = readdirSync(join(packageRoot,'docs','plan')).filter(validVersion)

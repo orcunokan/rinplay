@@ -23,6 +23,14 @@ const signals = {
 }
 const projectSignals = new Set(['unity', 'godot', 'unreal', 'mobile', 'web', 'manifests', 'source'])
 
+// The 0.1.0 shortcuts point to the same AGENTS.md and lack only the final review note.
+export function matchesRegistration(actual, template) {
+  const text = value => value.toString().replace(/\r\n/g,'\n')
+  const installed = text(actual)
+  const expected = text(template)
+  return installed === expected || installed + '\nİlk incelemede yalnız sohbette yanıt ver. Kayıt açma veya uygulama onayı isteme.\n' === expected
+}
+
 // Only an exact, isolated pointer can be ignored. Never traverse another hidden tree.
 function isRegistration(project, packageRoot, dir) {
   const template = dir === '.agents' ? 'SKILL.md' : 'claude.md'
@@ -43,7 +51,7 @@ function isRegistration(project, packageRoot, dir) {
   try {
     const expected = file(packageRoot, ['studio', 'giris', template], false)
     const actual = file(join(project, dir), ['skills', 'rinplay', 'SKILL.md'], true)
-    return Boolean(expected && actual && expected.toString().replace(/\r\n/g,'\n') === actual.toString().replace(/\r\n/g,'\n'))
+    return Boolean(expected && actual && matchesRegistration(actual,expected))
   } catch { return false }
 }
 

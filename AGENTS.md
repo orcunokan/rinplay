@@ -1,6 +1,6 @@
 # RinPlay
 
-RinPlay'in kendi kaynak deposunda sürüm için `VERSION`, katkı için `CONTRIBUTING.md` ve yayın için `RELEASING.md` kullan. Her anlamlı değişikliği test et, Türkçe kısa bir commit özetiyle kaydet ve yetkili dala gönder. Bu kural üzerinde çalışılan oyunlara gönderim izni vermez.
+RinPlay'in kendi kaynak deposunda sürüm için `VERSION`, katkı için `CONTRIBUTING.md` ve yayın için `RELEASING.md` kullan. Her anlamlı değişikliği test et, Türkçe kısa bir commit özetiyle kaydet ve yetkili dala gönder. Göndermeden önce işleyişi etkileyen değişiklikleri Türkçe ve İngilizce README, kullanım rehberleri ve değişiklik günlüğüne yansıt. GitHub About açıklamasını kontrol et ve gerekiyorsa güncelle. About ayrı bir depo ayarıdır. Gönderimden sonra uzak dalı ve açıklamayı doğrula. Bu kural üzerinde çalışılan oyunlara gönderim izni vermez.
 
 ## Ne zaman devreye girer?
 
