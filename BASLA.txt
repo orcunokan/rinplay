@@ -1,0 +1,40 @@
+RinPlay 6.2
+Mobil oyun ekipleri için yapay zekâ destekli geliştirme ve inceleme sistemi
+
+İLK KURULUM
+
+1. ZIP’i ayrı bir yerde aç. Yalnızca içindeki temiz RinPlay klasörünü oyun projenin ana dizinine koy. Hedefte zaten RinPlay varsa dur. Eski kurulumun üzerine kopyalama. Başka oyunun çalışma kayıtlarını taşıma.
+2. Windows’ta RinPlay klasörü içindeki BAGLA.cmd dosyasına çift tıkla. Her proje için bir kez yeterli. Node.js gerekir. Diğer sistemlerde veya terminalden oyun kökünde şu komutu çalıştırabilirsin.
+
+   node RinPlay/studio/bagla.mjs --ekle
+
+3. Codex veya Claude Code ile oyunun ana klasöründe yeni bir sohbet aç. Yalnızca şu sözcüğü yaz.
+
+   RinPlay
+
+RinPlay kısaca kendini tanıtır, projeye göre sıradaki adımı önerir. Ayrıntılar ve örnekler RINPLAY.md dosyasında.
+
+KISA KOMUTLAR
+
+   RinPlay başla
+   RinPlay incele
+   RinPlay devam
+   RinPlay durum
+   RinPlay yardım
+
+BAĞLANTI NASIL ÇALIŞIR?
+
+BAGLA.cmd oyun kökünde yalnız eksik iki yerel beceri dosyasını ekler.
+
+   .agents/skills/rinplay/SKILL.md
+   .claude/skills/rinplay/SKILL.md
+
+Bu iki küçük dosya ajanı RinPlay’in kendi yönergelerine götürür. Oyunun AGENTS.md ve CLAUDE.md dosyalarına dokunulmaz. Bağlantı dosyaları önceden varsa içerik çakışmasında işlem durur. Önizleme için --ekle parametresini kullanma. Bağlantı dosyaları oyunla birlikte başka makineye gelmişse yeniden kurmak gerekmez.
+
+ARAÇ TANIMAZSA
+
+Yeni sohbette Codex beceri seçicisinden $rinplay veya Claude Code’da /rinplay ile çağır. Gerekirse proje güvenini ve yerel beceri desteğini kontrol et. Bağlantı istemiyorsan veya Node yoksa sohbete RinPlay klasöründeki AGENTS.md dosyasını ekleyip RinPlay yaz. Otomatik aktarım Node gerektirir.
+
+EKİP İÇİN
+
+Yeni projeye orijinal ZIP’i ver. Paket içindeki .alan yedekleri ile docs kayıtlarını dışarı gönderme. “RinPlay devret” bir sohbet özeti hazırlar. Ekipte aynı dosyalara eşzamanlı yazma. RinPlay’i oyun derlemesine ve yayın çıktısına dahil etme. Yedekleri olan eski klasörü silme.

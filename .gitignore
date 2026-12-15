@@ -1,0 +1,26 @@
+# Projeye özgü kararlar, adaylar ve yedekler
+/docs/
+/.alan/
+/RinPlay/
+/.agents/
+/.claude/
+/.codex/
+
+# Yalnızca denetlenen taşınabilir paketi yayımla
+/dist/*
+!/dist/RinPlay-6.2.zip
+
+# Yerel dosyalar ve kimlik bilgileri
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+node_modules/
+coverage/
+*.log
+Thumbs.db
+.DS_Store
