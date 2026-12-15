@@ -4,6 +4,7 @@ import { spawnSync } from 'node:child_process'
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { project, packageRoot, localFile, readDoc, referencesCommand } from './yollar.mjs'
+import { decisionBinding } from './karar.mjs'
 import { digest, gamePath } from './alan.mjs'
 
 const text = x => typeof x === 'string' && !!x.trim()
@@ -45,6 +46,11 @@ export function checkPlan(version, id, brandReview, approved) {
       list(step.files) && list(step.blockers) && typeof step.brand === 'boolean' &&
       ['verify','change'].includes(step.type) && (step.type === 'verify' || step.files.length),
       'Eksik adım • ' + step.id)
+    for (const [key,max] of [['timeoutSeconds',1800],['outputMiB',16]]) {
+      const value = step[key]
+      check(value===undefined || (Number.isInteger(value) && value>=1 && value<=max),
+        key+' için 1–'+max+' arası tam sayı gerekli.')
+    }
     check(step.remove === undefined || (list(step.remove) && step.type === 'change' &&
       step.remove.every(file => step.files.includes(file))), 'Kaldırma listesi adım kapsamına uymuyor.')
     check(list(step.inputs ?? []) && (plan.prototype ? !step.inputs?.length && !step.remove?.length :
@@ -79,7 +85,9 @@ export function checkPlan(version, id, brandReview, approved) {
     check(watched.every(([,digest]) => digest), 'Dayanak dosyası eksik. Planı güncelle.')
     const files = step.files.map(snapshot)
     if (plan.prototype) check(files.every(([,value])=>value === null),'İlk aktarım mevcut dosya değiştiremez.')
-    const fingerprint = hash(JSON.stringify([project,report,plan,step.id,watched,files,brand]))
+    const inputsForApproval = [project,report,plan,step.id,watched,files,brand]
+    if (step.option!==undefined) inputsForApproval.push(decisionBinding(version,step))
+    const fingerprint = hash(JSON.stringify(inputsForApproval))
     if (!approved) console.log(prefix + ' • SHA-256 ' + fingerprint)
     if (!id) continue
     const approval = readDoc(record('ONAY'))

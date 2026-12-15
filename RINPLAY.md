@@ -23,6 +23,8 @@ Yalnızca dosya ve teknoloji işaretlerini görmek için RinPlay klasöründe `n
 | Çalışan oyunu değerlendirmek | `RinPlay incele` |
 | Kurulu pakette ayrıca plan istemek | `RinPlay uygulama planı hazırla` |
 | Tek bir konuya odaklanmak | `RinPlay menüyü incele` |
+| Kayıtlı [seçenekleri](studio/PLAN.md) sıralamak | `RinPlay puanla v1` |
+| Deney hesabını veya karar defterini okumak | `RinPlay deney v1 S01` veya `RinPlay defter v1` |
 | Bir adımın [önce/sonra raporunu](studio/RAPOR.md) almak | `RinPlay karşılaştır v1 R01` |
 | Son kararı öğrenmek | `RinPlay durum` |
 | Kaldığın yerden sürdürmek | `RinPlay devam` |

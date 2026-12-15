@@ -11,6 +11,8 @@ RinPlay'in kullanıcılara ve katkı verenlere yansıyan değişikliklerini bura
 
 ### Eklendi
 
+- `--puanla`, `--deney` ve `--defter` ile kanıta dayalı karşılaştırma, sürüm uyumu, örneklem hesabı, tekrarlı ölçümler ve tahminlerin takibi. [Karar rehberi](studio/PLAN.md)
+- Onaylı testlerde adım başına süre ve çıktı sınırı ayarlanabilir. Varsayılanlar 120 saniye ve akış başına 1 MiB.
 - `--incele --json` çıktısı, atlama nedenleri, maskeli klasör örnekleri, `.claude/rules` varlık kontrolü ve macOS üzerinde otomatik testler.
 
 ## [0.2.0](https://github.com/orcunokan/rinplay/releases/tag/v0.2.0) · 2026-12-15

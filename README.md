@@ -82,6 +82,10 @@ Testler bilgisayarındaki kullanıcı yetkileriyle çalışır. Güvendiğin tes
 
 [Karşılaştırma aracı](studio/RAPOR.md) kayıtlı ölçümleri kullanır. Başlangıç verisi yoksa veya koşullar farklıysa kazanç hesaplamaz. Cihaz ve sunucu ölçümleri ilgili oyunun test ortamını gerektirir.
 
+### Hangi seçeneği önce sınamalıyım?
+
+Kaynak dalındaki [karar desteği](studio/PLAN.md) henüz 0.2.0 ZIP’inde yok. Kayıtlı bir planla `RinPlay puanla v1` alternatifleri kanıt ve emekle karşılaştırır. `RinPlay deney v1 S01` örneklem ihtiyacını veya cihaz ölçümünü, `RinPlay defter v1` tahminlerle sonuçları gösterir. Komutlar kayıtları okur, oyun dosyalarını değiştirmez ve canlı deney başlatmaz.
+
 ## RinPlay ne kadar hızlı?
 
 1.000 yapay varlık içeren örnekte proje işareti kökteyken tam tarama ortancası **1,615 ms**, hızlı tarama **0,077 ms** oldu. JSON çıktısı 843 bayttan 58 bayta indi. İşaret üç klasör aşağıdayken hızlı tarama sınırına ulaştı ve **belirsiz** sonucu verdi. Bu durumda hedef ayrıca doğrulanır.
@@ -189,6 +193,10 @@ Tests run with your account's permissions. Review test commands, keep an indepen
 | Tests | Reproduction, preserved behavior, failure cases and untested scenarios |
 
 The [report tool](studio/RAPOR.md) uses recorded measurements. It skips the delta if a baseline is missing or conditions differ. Device and server measurements require the game's own test environment.
+
+#### Which option should I test first?
+
+[Decision support](studio/PLAN.md) is available on this branch and is absent from the 0.2.0 ZIP. With a recorded plan, run `node studio/kontrol.mjs --puanla v1` to rank options by evidence and effort. Use `--deney v1 S01` for sample requirements or repeated device measurements and `--defter v1` to compare predictions with outcomes. These commands only read local records. They never start live experiments or change the game.
 
 ### How fast is RinPlay?
 

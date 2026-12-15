@@ -70,3 +70,66 @@ Kısa biçim `RinPlay v1 R01 uygula` olarak kullanılabilir. Araç yalnız sür�
 2. Her adımın hemen öncesinde `node studio/kontrol.mjs --plan v1 R01` çalıştır. 0 yalnız biçimsel eşleşme, 2 bekleme veya kapalı adım, 1 geçersiz ya da değişmiş kayıt anlamına gelir. Node yoksa aynı karşılaştırmayı sunumda kaydedilmiş dosya özetleriyle elle yap. Kontrol tamamlanamıyorsa o adımı beklet. Gerçek onayı, olası iptali, hedefi, yerel değişiklikleri ve yan etkileri her durumda ayrıca denetle. Araç bir erişim engeli veya dijital imza değildir.
 3. Fark, yeni sürüm veya yeni risk varsa etkilenen planı yeniden sun. Güncel özeti eski onaya yazma. Adım yarım kaldıysa önce önceki farkı incele. Yeniden otomatik çalıştırma. Kapsamı aşan işlem, dış paylaşım, veri geçişi veya yayın için bu kayıt yeterli değildir.
 4. Tamamlanan, geri alınan, başarısız olan veya iptal edilen adımı `SONUC-R01.json` ile kapat. Süzgecin oluşturduğu sonuç ve geri alma kayıtlarını değiştirme. [RAPOR.md](RAPOR.md) ile durum, tarih, gerçek fark, önce/sonra kanıtı, denenen ve denenmeyen kontroller, kalan risk ve sonraki kararı sun. Yeniden kullanım için yeni plan gerekir. [MEVCUT.md](MEVCUT.md) §6 uyarınca doğrulanmış sonuçları derslere aktar.
+
+## 4. Seçenekleri karşılaştır ve sonucu izle
+
+İlk incelemede aynı soruları sohbette yanıtla, kayıt açma. Kullanıcı kayıtlı plan istediğinde aşağıdaki isteğe bağlı yöntemi kullanabilirsin. Komutlar yalnız paket içindeki kayıtları okur. Sonuna `--json` eklenebilir. Oyuncu izlemez, deney başlatmaz, sonuç yazmaz ve onay üretmez.
+
+```sh
+node studio/kontrol.mjs --puanla v1
+node studio/kontrol.mjs --deney v1 S01
+node studio/kontrol.mjs --defter v1
+```
+
+**Tek sayfalık özet** için ölçülebilen en önemli üç güçlü yönü ve üç sorunu seç. Rakiplerde aynı oyuncu ihtiyacına ilişkin en fazla üç farkı kaynak kimliğiyle göster. Kanıt yoksa boşluğu belirt. Her alternatifin puanını, aralığını, kanıtını ve varsa eleme nedenini yaz. İlk sınamayı, beklenen farkı, yan etkileri, vazgeçme koşulunu ve geçmiş tahminlerin isabetini ekle.
+
+### Seçenekler
+
+Örnek `docs/plan/v1/SECENEK.json` kurgusaldır. S00 mevcut durumdur. Aynı sorun için iki gerçek alternatif bulmaya çalış. S00 veya ikinci alternatif eksikse araç uyarır.
+
+```json
+{
+  "version":"v1","problem":"İlk görev yarıda kalıyor",
+  "options":[
+    {"id":"S00","name":"Olduğu gibi bırak"},
+    {"id":"S01","name":"İlk adımı göster",
+     "impact":{"low":2,"base":3,"high":4},"reach":3,"effort":{"low":1,"base":2,"high":3},
+     "gates":{"dataLoss":false,"privacy":"ok","childSafety":"ok","store":"ok","compat":"ok"},
+     "expected":"Tamamlama oranı 3 yüzde puan artsın","test":"A mevcut ekran, B işaretli ekran",
+     "experiment":{"type":"ab","metric":"İlk görev","baseline":0.30,"target":0.33,"available":8000,"privacy":"ok"}},
+    {"id":"S02","name":"Görevi kısalt",
+     "impact":{"low":1,"base":2,"high":3},"reach":2,"effort":{"low":1,"base":1,"high":2},
+     "gates":{"dataLoss":false,"privacy":"ok","childSafety":"ok","store":"ok","compat":"ok"},
+     "expected":"İlk görev daha sık tamamlansın","test":"Aynı görevle gözlem"}
+  ]
+}
+```
+
+Etki, erişim ve emek 1–5 arasında tam sayı tahminleridir. Varsayımları raporda belirt. Puan etki × erişim × güven ÷ emek. Alt sınır düşük etki ve yüksek emekten, üst sınır tersinden gelir. Aynı öncelikte liderle aralığı kesişenler arasında önce düşük emekli olanı sına. Bu aralık istatistiksel güven aralığı değildir.
+
+- Her seçeneğe gerekirse `"evidence":["K0012"]` ekle. [VERI.md §1](VERI.md) biçimindeki `docs/KANIT.jsonl` içinde mevcut oyuna veya rakibe ilişkin ilgili gözlemi göster. Kanıtın hangi tahmini desteklediğini açıkla. Rakipte görülmesi kendi oyununda fayda garantisi vermez.
+- En güçlü dayanak kullanılır. Varsayım 0,2, dış kaynak 0,4, yerel anonim nota bağlı `test` 0,6, aynı testte `repetitions` en az iki ise 0,8. Yerel test satırında aşağıdaki A/B `experiment` ve `result` alanları birlikte varsa hedefi karşılayan sonuç 1, diğerleri 0,2 alır. Olumsuz kanıtı ayrıca raporla. Araç beyanların doğruluğunu veya ilgisini bilemez. Elle güven veya puan girme.
+- `dataLoss`, `payment` veya `crash` doğruysa giderilecek kritik sorun önceliklidir. Yeni risk yaratacak müdahaleyi böyle işaretleme. Gizlilik, çocuk güvenliği ve mağaza engelleri puandan önce gelir. `compat` için `ok` veya `migration` ve yanında açıklamalı `migration` alanı gerekli.
+- Seçimi `PLAN.json` adımında `"option":"S01"` ile bağla. Bağlı değişiklik için çocuk ve mağaza kontrolleri açıkça `ok` olmalı. Seçenek üzerinde örneğin `"compatibility":{"type":"save","oldNew":"pass","newOld":"pass","newNew":"pass","reconnect":"pass"}` gerekir. Sunuculu oyunda tür `server`. Eski istemci ve yeni sunucu, yeni istemci ve eski sunucu, iki yeni sürümde yinelenen işlem ve yeniden bağlanmada ilerleme sırasını sına. Yerel oyunda istemci ve kayıt sürümlerini eşleştir. Kanıtı rapora ekle. Eksik veya başarısız kontrole geçer yazma. Seçenek, sorun veya bağlı kanıt değişirse onayı yenile. Bağlantısız eski planlar önceki kurallarla çalışır.
+
+### Deney ve karar defteri
+
+A/B öncesi tek ana oranı, varyantları, süreyi, durma kuralını ve korunacak yan ölçütleri raporda sabitle. Yalnız izinli, bağımsız ve eşit dağıtılan iki grup için `available` toplam oyuncu sayısıdır. [Yaklaşık örneklem hesabı](https://online.stat.psu.edu/stat509/Lesson08) iki yönlü %95 güven ve %80 güç kullanır. [Newcombe aralığı](https://support.sas.com/documentation/cdl/en/procstat/66703/PDF/default/procstat.pdf#page=184) B eksi A farkını yüzde puanla gösterir. Nadir olaylarda, çoklu karşılaştırmalarda veya erken durdurmada bu basit hesaba dayanma. Gizlilik ve çocuk güvenliği doğrulanmadığında ya da örneklem yetmediğinde görev gözlemi veya cihaz ölçümü seç.
+
+Önce `--deney` ile tahminin SHA-256 değerini al. İzinli ölçümden sonra aynı klasörde `DENEY-S01.json` dosyasına yalnız toplu sonuçları koy.
+
+```json
+{"fingerprint":"<önceden alınan SHA-256>","result":{"a":{"n":4000,"hits":1200},"b":{"n":4000,"hits":1320},"randomized":true,"complete":true,"guardrails":true}}
+```
+
+Yetersiz grup, eksik süre veya rastgele atama, başarısız yan ölçüt ya da sıfırı içeren aralık kararsız kalır. Hedefin gözlenmesi, nokta tahmininin hedefe ulaştığını anlatır. Gerçek etkinin en az bu büyüklükte olduğunu kanıtlamaz.
+
+Cihaz testi için `experiment` yerine aynı alanda şu nesneyi kullan.
+
+```json
+{"type":"measurement","metric":"Açılış","device":"D1","condition":"soğuk","unit":"ms","stat":"median","target":-50}
+```
+
+`result.before` ve `result.after` içinde aynı `device`, `condition`, `unit` ve her biri için en az iki tekrarlı `values` dizisi ver. Yan ölçütleri `result.guardrails` ile doğrula. Araç ortancayı ve p95’i gösterir. Seçilen istatistikte hedef son eksi ilk farkıdır. Küçük serilerde p95 oynaktır.
+
+`--defter v1` o sürümdeki tahminleri ve sonuçları yeniden okur. Kararsız kayıtları paydadan ayırır. İlk on sonuçta sapmaları ve kararsız kalanları ayrı incele. Ağırlıkları ancak tutarlı bulguyla yeniden değerlendir. Eski tahminleri sonuçlara göre değiştirme. Parmak izi değişikliği yakalar, kayıt zamanını doğrulamaz.
