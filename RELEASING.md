@@ -18,7 +18,7 @@ node tools/benchmark.mjs
 node tools/paket.mjs
 ```
 
-Başarısız test varsa dur. Atlanan testleri ve [hız ölçümünün](PERFORMANCE.md) koşullarını sürüm notuna yaz. `dist/` altında `RinPlay-0.2.0.zip` ve `RinPlay-0.2.0.zip.sha256` oluşur. ZIP'i boş bir klasörde ve örnek bir mevcut oyunda dene. Özel proje kayıtları, yedekler veya anahtarlar varsa yayımlama.
+Başarısız test varsa dur. Atlanan testleri ve [hız ölçümünün](PERFORMANCE.md) koşullarını sürüm notuna yaz. `dist/` altında `RinPlay-0.3.0.zip` ve `RinPlay-0.3.0.zip.sha256` oluşur. ZIP'i boş bir klasörde ve örnek bir mevcut oyunda dene. Özel proje kayıtları, yedekler veya anahtarlar varsa yayımlama.
 
 Paketleyici aynı isimde farklı içerik bulursa durur. Deneme için temiz bir dizin kullan. Yayımlanmış paketi veya etiketi değiştirme. İçerik değiştiyse yeni sürüm çıkar.
 
@@ -27,21 +27,21 @@ Paketleyici aynı isimde farklı içerik bulursa durur. Deneme için temiz bir d
 Yayın yetkin varsa test edilen commit'in uzak `main` ile eşleştiğini doğrula. Örnekteki numarayı `VERSION` ile eşleştir.
 
 ```sh
-git tag -a v0.2.0 -m "RinPlay 0.2.0 sürümünü yayımla"
-git push origin v0.2.0
+git tag -a v0.3.0 -m "RinPlay 0.3.0 sürümünü yayımla"
+git push origin v0.3.0
 ```
 
 [GitHub Releases](https://github.com/orcunokan/rinplay/releases) sayfasında bu etiketi seç. Türkçe sürüm notunu ekle. ZIP ile `.sha256` dosyasını birlikte yayımla. İkisini de yeniden indir. İndirme dizininde PowerShell ile doğrula.
 
 ```powershell
-$zip = 'RinPlay-0.2.0.zip'
+$zip = 'RinPlay-0.3.0.zip'
 $beklenen = ((Get-Content -LiteralPath "$zip.sha256" -Raw).Trim() -split '\s+')[0]
 if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $beklenen) {
   throw 'SHA-256 eşleşmedi. Paketi kullanma.'
 }
 ```
 
-Özetin paketleme sırasında yazdırılan değerle de eşleştiğini doğrula. `sha256sum` bulunan sistemlerde `sha256sum -c RinPlay-0.2.0.zip.sha256` komutu da kullanılabilir.
+Özetin paketleme sırasında yazdırılan değerle de eşleştiğini doğrula. `sha256sum` bulunan sistemlerde `sha256sum -c RinPlay-0.3.0.zip.sha256` komutu da kullanılabilir.
 
 ## Sorun çıkarsa
 
