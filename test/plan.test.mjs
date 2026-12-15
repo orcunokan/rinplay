@@ -289,3 +289,35 @@ test('local test weight reflects repetition and verified aggregate outcomes',t=>
   row.result.guardrails=true
   assert.equal(confidence(),1)
 })
+
+test('a negative local A/B result overrides stronger evidence in either order',t=>{
+  const {one,write,docs,save,query,run}=choices(t)
+  const test={id:'K0012',kind:'test',subject:'Örnek',summary:'Test',ref:'docs/NOT.md',seen:'2026-01-01',repetitions:3}
+  const negative={...test,id:'K0013',experiment:{type:'ab',metric:'D1',baseline:.30,target:.33,privacy:'ok'},
+    result:{a:{n:4000,hits:1200},b:{n:4000,hits:1000},complete:true,randomized:true,guardrails:true}}
+  write(docs+'KANIT.jsonl',[test,negative].map(r=>JSON.stringify(r)).join('\n'))
+  one.reach=4
+  one.impact={low:3,base:4,high:5}
+  for (const evidence of [['K0012','K0013'],['K0013','K0012']]) {
+    one.evidence=evidence
+    save()
+    const report=query()
+    const row=report.ranked.find(r=>r.id==='S01')
+    assert.equal(row.confidence,.2)
+    assert.equal(row.score,1.6)
+    assert.equal(report.first,'S02')
+    assert.match(report.warnings.join(' '),/K0013/)
+    assert.match(run(0,'--puanla','v1'),/Olumsuz A\/B/)
+  }
+})
+
+test('a completed negative experiment blocks the option but remains in the ledger',t=>{
+  const {one,save,query,record}=choices(t)
+  one.experiment={type:'ab',metric:'D1',baseline:.30,target:.33,privacy:'ok'}
+  save()
+  const [{fingerprint}]=query('--deney','S01').results
+  record('DENEY-S01.json',{fingerprint,result:{a:{n:4000,hits:1200},b:{n:4000,hits:1000},complete:true,randomized:true,guardrails:true}})
+  assert.ok(query().ranked.find(r=>r.id==='S01').blocked.length)
+  assert.equal(query('--defter').resolved,1)
+  assert.equal(query('--defter').hits,0)
+})

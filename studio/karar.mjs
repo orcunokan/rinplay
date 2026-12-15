@@ -13,9 +13,13 @@ const range = r => [r?.low,r?.base,r?.high].every(scale) && r.low<=r.base && r.b
 const base = v => 'docs/plan/'+v+'/'
 const round = x => Number(x.toFixed(4))
 
-function weight(row) {
+function weight(row,negative) {
   if (row.kind!=='test' || !row.ref.startsWith('docs/')) return .4
-  if (row.experiment?.type==='ab') return row.result && evaluate(row.experiment,row.result).hit===true ? 1 : .2
+  if (row.experiment?.type==='ab') {
+    const report = evaluate(row.experiment,row.result)
+    if (report.hit===false || report.guardrailFailed) negative.push(row.id)
+    return report.hit===true ? 1 : .2
+  }
   return Number.isSafeInteger(row.repetitions) && row.repetitions>=2 ? .8 : .6
 }
 
@@ -36,21 +40,19 @@ function gates(g,matrix) {
   return {blocked:reasons,critical:g.dataLoss || !!g.payment || !!g.crash}
 }
 
-function score(option,rows,problem) {
+function score(option,rows,problem,negative) {
   const {id,name,impact,reach,effort,evidence=[],expected,test,experiment} = option
   need(!Object.hasOwn(option,'confidence') && !Object.hasOwn(option,'score'),'Güven ve puan otomatik hesaplanır.')
   need(range(impact) && range(effort) && scale(reach) && [expected,test].every(text),'Seçenek tahminleri, hedef veya test eksik.')
   need(Array.isArray(evidence) && new Set(evidence).size===evidence.length &&
     evidence.every(k=>typeof k==='string' && /^K[0-9]{1,12}$/.test(k) && rows.has(k)),'Kanıt kimliği geçersiz veya eksik.')
   const records = evidence.map(k=>rows.get(k))
-  const confidence = records.reduce((best,r)=>Math.max(best,weight(r)),.2)
+  const confidence = records.reduce((best,r)=>Math.max(best,weight(r,negative)),.2)
   const gate = gates(option.gates,option.compatibility)
-  const value = (i,e) => i*reach*confidence/e
   const notes = records.filter(r=>r.ref.startsWith('docs/')).map(r=>hash(readDoc(r.ref.slice(5))))
   const fingerprint = hash(JSON.stringify([problem,option,records,notes]))
   if (experiment!==undefined) evaluate(experiment)
-  return {id,name,expected,test,evidence,confidence,effort:effort.base,...gate,fingerprint,
-    score:value(impact.base,effort.base),low:value(impact.low,effort.high),high:value(impact.high,effort.low)}
+  return {id,name,expected,test,evidence,confidence,effort:effort.base,...gate,fingerprint}
 }
 
 export function rank(version) {
@@ -62,12 +64,30 @@ export function rank(version) {
   try { rows = evidenceIndex(readDoc('KANIT.jsonl')).rows }
   catch { throw Error('KANIT.jsonl kayıtlarını ve yerel notları kontrol et.') }
   const options = new Map()
-  const ranked = [], warnings = []
+  const ranked = [], warnings = [], experiments = new Map()
   for (const option of input.options) {
     need(optionId(option?.id) && !options.has(option.id) && text(option.name),'Seçenek kimliği veya adı geçersiz.')
     options.set(option.id,option)
     if (option.id==='S00') continue
-    ranked.push(score(option,rows,input.problem))
+    const negative = []
+    const row = score(option,rows,input.problem,negative)
+    if (option.experiment?.type==='ab') {
+      const report = outcome({version,options,problem:input.problem},row)
+      experiments.set(row.id,report)
+      if (report.hit===false || report.guardrailFailed) negative.push('DENEY-'+row.id)
+    }
+    if (negative.length) {
+      const reason = 'Olumsuz A/B sonucu • '+negative.join(', ')
+      warnings.push(row.id+' • '+reason+' • Yeniden değerlendir.')
+      row.blocked.push('ab')
+      row.confidence = .2
+    }
+    const {impact,reach,effort} = option
+    const value = (i,e) => i*reach*row.confidence/e
+    row.score = value(impact.base,effort.base)
+    row.low = value(impact.low,effort.high)
+    row.high = value(impact.high,effort.low)
+    ranked.push(row)
     if (option.gates.childSafety===undefined || option.gates.store===undefined)
       warnings.push(option.id+' • Çocuk güvenliği veya mağaza değerlendirmesi eksik. Uygulamadan önce doğrula.')
   }
@@ -80,7 +100,7 @@ export function rank(version) {
   const overlap = best ? ranked.filter(o=>priority(o)===priority(best) && o.low<=best.high && o.high>=best.low) : []
   if (overlap.length>1) warnings.push('Belirgin fark yok. Önce düşük emekli seçeneği sına.')
   const first = overlap.sort(cheaper)[0]?.id ?? null
-  return {version,problem:input.problem,baseline:options.get('S00')?.name,ranked,first,warnings,options}
+  return {version,problem:input.problem,baseline:options.get('S00')?.name,ranked,first,warnings,options,experiments}
 }
 
 export function decisionBinding(version,step) {
@@ -130,7 +150,7 @@ export function decision(flag,args) {
     if (selected) lines.push(selected.expected+' • '+selected.test)
     report = {version,problem,baseline,warnings,first,ranked}
   } else {
-    const results = ranked.filter(r=>id ? r.id===id : options.get(r.id).experiment).map(r=>outcome(choice,r))
+    const results = ranked.filter(r=>id ? r.id===id : options.get(r.id).experiment).map(r=>choice.experiments.get(r.id) ?? outcome(choice,r))
     need(!id || results.length===1,'Deney seçeneği bulunamadı.')
     const resolved = results.filter(r=>typeof r.hit==='boolean')
     const hits = resolved.filter(r=>r.hit).length
@@ -139,9 +159,9 @@ export function decision(flag,args) {
         (r.observed===undefined?'—':round(r.observed))+' '+r.unit)
       if (r.required) lines.push('Grup başına gereken '+r.required+(r.n?' • A/B '+r.n.join('/'):''))
       if (r.interval) lines.push('%95 aralık • '+r.interval.map(round).join(' … ')+' yüzde puan')
-      if (r.device) lines.push(r.device+' • '+r.stat)
+      if (r.device) lines.push(r.device+' • '+r.stat+' • seri başına en az '+r.minRepeats+' tekrar')
       for (const key of ['before','after']) if (r[key]) lines.push((key==='before'?'Önce':'Sonra')+
-        ' • n='+r[key].n+' • ortanca '+r[key].median+' • p95 '+r[key].p95)
+        ' • n='+r[key].n+' • ortanca '+r[key].median+' • p95 '+r[key].p95+' • aralık '+r[key].band.join(' … '))
       if (id) lines.push('SHA-256 '+r.fingerprint)
     }
     if (!id) lines.push('Hedefi karşılayan '+hits+' / '+resolved.length+' • kararsız veya eksik '+(results.length-resolved.length))
