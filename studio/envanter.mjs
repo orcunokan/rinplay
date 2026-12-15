@@ -23,6 +23,14 @@ const signals = {
 }
 const projectSignals = new Set(['unity', 'godot', 'unreal', 'mobile', 'web', 'manifests', 'source'])
 
+// The 0.1.0 shortcuts point to the same AGENTS.md and lack only the final review note.
+export function matchesRegistration(actual, template) {
+  const text = value => value.toString().replace(/\r\n/g,'\n')
+  const installed = text(actual)
+  const expected = text(template)
+  return installed === expected || installed + '\nİlk incelemede yalnız sohbette yanıt ver. Kayıt açma veya uygulama onayı isteme.\n' === expected
+}
+
 // Only an exact, isolated pointer can be ignored. Never traverse another hidden tree.
 function isRegistration(project, packageRoot, dir) {
   const template = dir === '.agents' ? 'SKILL.md' : 'claude.md'
@@ -43,11 +51,22 @@ function isRegistration(project, packageRoot, dir) {
   try {
     const expected = file(packageRoot, ['studio', 'giris', template], false)
     const actual = file(join(project, dir), ['skills', 'rinplay', 'SKILL.md'], true)
-    return Boolean(expected && actual && expected.toString().replace(/\r\n/g,'\n') === actual.toString().replace(/\r\n/g,'\n'))
+    return Boolean(expected && actual && matchesRegistration(actual,expected))
   } catch { return false }
 }
 
 export function inventory(project, packageRoot, quick = false) {
+  return scan(project, packageRoot, quick)
+}
+
+// Independent reviews never borrow the host project's registrations or Git ancestry.
+export function reviewInventory(project, groups) {
+  return scan(project, null, false, groups)
+}
+
+function scan(project, packageRoot, quick, groups) {
+  const external = groups !== undefined
+  const patterns = Object.entries(external ? {...signals, ...groups} : signals)
   const evidence = {}
   const skipped = { hidden: 0, sensitive: 0, generated: 0, links: 0, unreadable: 0, other: 0 }
   const git = { local: false, ancestor: false, nested: false }
@@ -55,21 +74,25 @@ export function inventory(project, packageRoot, quick = false) {
   const result = kind => ({ kind, evidence, git, skipped, limits: [...limits] })
   let sameRoot
   try {
-    if (!isAbsolute(project) || !isAbsolute(packageRoot)) throw new Error()
+    if (!isAbsolute(project) || (!external && !isAbsolute(packageRoot))) throw new Error()
     project = resolve(project)
-    packageRoot = resolve(packageRoot)
-    sameRoot = relative(project, packageRoot) === ''
-    if (dirname(project) === project || (!sameRoot && relative(project, dirname(packageRoot)) !== '')) throw new Error()
+    if (dirname(project) === project) throw new Error()
+    if (!external) {
+      packageRoot = resolve(packageRoot)
+      sameRoot = relative(project, packageRoot) === ''
+      if (!sameRoot && relative(project, dirname(packageRoot)) !== '') throw new Error()
+    }
     const ancestors = []
     for (let dir = project; dir !== dirname(dir); dir = dirname(dir)) ancestors.push(dir)
     for (const dir of ancestors.reverse()) if (!lstatSync(dir).isDirectory()) throw new Error()
-    if (!lstatSync(packageRoot).isDirectory()) throw new Error()
+    if (!external && !lstatSync(packageRoot).isDirectory()) throw new Error()
   } catch {
+    if (external) throw Error('İnceleme için bağlantı içermeyen bir proje klasörü seç.')
     limits.add('Oyun ve RinPlay klasörlerinin sınırları doğrulanamadı.')
     return result('uncertain')
   }
   // Even a working tree without tracked files may belong to an existing repository.
-  for (let parent = dirname(project); ; parent = dirname(parent)) {
+  for (let parent = dirname(project); !external; parent = dirname(parent)) {
     try {
       if (lstatSync(join(parent, '.git'), { throwIfNoEntry: false })) {
         git.ancestor = true
@@ -92,11 +115,29 @@ export function inventory(project, packageRoot, quick = false) {
       entries = entries.slice(0, remaining)
     }
     remaining -= entries.length
+    if (external && folder) {
+      if (truncated) break
+      if (entries.some(e => e.name.toLowerCase() === '.git')) {
+        git.nested = true
+        limits.add('İç içe Git deposu atlandı. Gerekirse ayrı hedef seç.')
+        continue
+      }
+      if (entries.some(e => e.isFile() && groups.roots.test(e.name))) {
+        limits.add('Alt proje dosyaları atlandı. Gerekirse ayrı hedef seç.')
+        const samples = evidence.subprojects ??= []
+        if (samples.length < 24) samples.push(folder)
+        continue
+      }
+    }
     for (const entry of entries) {
       const name = entry.name
       const path = folder ? folder + '/' + name : name
-      if (!folder && (sameRoot ? sourceFiles.has(name) : relative(join(project, name), packageRoot) === '')) continue
-      if (!folder && entry.isDirectory() && (name === '.agents' || name === '.claude') &&
+      if (external && entry.isDirectory() && /^rinplay$/i.test(name)) {
+        limits.add('RinPlay klasörü atlandı.')
+        continue
+      }
+      if (!external && !folder && (sameRoot ? sourceFiles.has(name) : relative(join(project, name), packageRoot) === '')) continue
+      if (!external && !folder && entry.isDirectory() && (name === '.agents' || name === '.claude') &&
           isRegistration(project, packageRoot, name)) continue
       occupied = true
       if (name.toLowerCase() === '.git') {
@@ -113,7 +154,7 @@ export function inventory(project, packageRoot, quick = false) {
         continue
       }
       if (!entry.isFile()) { skipped.other++; continue }
-      for (const [group, pattern] of Object.entries(signals)) {
+      for (const [group, pattern] of patterns) {
         if (!pattern.test(path)) continue
         if (projectSignals.has(group)) found = true
         if (quick) {

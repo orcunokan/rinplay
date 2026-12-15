@@ -2,7 +2,7 @@
 
 ## 1. Ekip devri
 
-“RinPlay devret” isteğinde son durum kaydını ve yalnız bağlı kanıtları kontrol et. Sohbette şu beş bilgiyi toplam sekiz satırı geçmeden ver.
+“RinPlay devret” isteği salt okunur incelemenin ardından gelirse aynı sohbetteki bulguları kullan. Kayıt oluşturma, başka bir oyunun geçmişini açma. Kayıtlı çalışmada son durum kaydını ve yalnız bağlı kanıtları kontrol et. Sohbette şu beş bilgiyi toplam sekiz satırı geçmeden ver.
 
 - Hedef oyun, sürüm ve eldeki iş
 - Son doğrulanmış davranış ve kanıt bağlantısı

@@ -19,5 +19,6 @@
 <!-- Hangi dosyalar veya işlemler etkilendi? Hangi davranış korundu? Sorun çıkarsa nasıl geri dönülür? -->
 
 - [ ] Her anlamlı değişikliği kısa bir Türkçe commit özetiyle kendi dalıma gönderdim.
+- [ ] Kullanım değiştiyse iki dilde README, başlangıç rehberleri ve GitHub About açıklamasını kontrol ettim.
 - [ ] Özel oyun verisi, erişim anahtarı, ham günlük veya yedek eklemedim.
 - [ ] Kullanıcıya yansıyan değişiklik varsa CHANGELOG.md dosyasının Yayımlanmamış bölümünü güncelledim.

@@ -1,6 +1,7 @@
 // Optional project discovery. No changes to existing files, no global settings.
 import { lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { matchesRegistration } from './envanter.mjs'
 import { localFile, packageRoot, project, portable } from './yollar.mjs'
 
 function prepare(base, source) {
@@ -15,7 +16,7 @@ function prepare(base, source) {
   }
   if (!missing.length) {
     const file = localFile(dir, 'SKILL.md')
-    if (!file || readdirSync(dir).length !== 1 || readFileSync(file,'utf8').replace(/\r\n/g,'\n') !== content.toString().replace(/\r\n/g,'\n')) {
+    if (!file || readdirSync(dir).length !== 1 || !matchesRegistration(readFileSync(file),content)) {
       throw Error(base + ' içinde başka bir rinplay kaydı var. Dosyaları birleştirme.')
     }
     return null
@@ -32,7 +33,7 @@ try {
   }
   const entry = localFile(packageRoot,'AGENTS.md')
   if (!entry || readFileSync(entry,'utf8').split(/\r?\n/,1)[0] !== '# RinPlay' ||
-      !['RINPLAY.md','studio/rehber.mjs','studio/sonuc.mjs','studio/rapor.mjs','studio/RAPOR.md','studio/GELISIM.md','studio/kontrol.mjs'].every(name=>localFile(packageRoot,name))) {
+      !['RINPLAY.md','studio/rehber.mjs','studio/sonuc.mjs','studio/rapor.mjs','studio/RAPOR.md','studio/GELISIM.md','studio/kontrol.mjs','studio/incele.mjs'].every(name=>localFile(packageRoot,name))) {
     throw Error('RinPlay eksik veya sürümler karışmış. Temiz paketi kontrol et.')
   }
   const jobs = [prepare('.agents','SKILL.md'), prepare('.claude','claude.md')].filter(Boolean)

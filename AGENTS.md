@@ -1,6 +1,6 @@
 # RinPlay
 
-RinPlay'in kendi kaynak deposunda sürüm için `VERSION`, katkı için `CONTRIBUTING.md` ve yayın için `RELEASING.md` kullan. Her anlamlı değişikliği test et, Türkçe kısa bir commit özetiyle kaydet ve yetkili dala gönder. Bu kural üzerinde çalışılan oyunlara gönderim izni vermez.
+RinPlay'in kendi kaynak deposunda sürüm için `VERSION`, katkı için `CONTRIBUTING.md` ve yayın için `RELEASING.md` kullan. Her anlamlı değişikliği test et, Türkçe kısa bir commit özetiyle kaydet ve yetkili dala gönder. Göndermeden önce işleyişi etkileyen değişiklikleri Türkçe ve İngilizce README, kullanım rehberleri ve değişiklik günlüğüne yansıt. GitHub About açıklamasını kontrol et ve gerekiyorsa güncelle. About ayrı bir depo ayarıdır. Gönderimden sonra uzak dalı ve açıklamayı doğrula. Bu kural üzerinde çalışılan oyunlara gönderim izni vermez.
 
 ## Ne zaman devreye girer?
 
@@ -20,6 +20,12 @@ Türkçe yanıt ver. Paketin kendi kökü bu dosyanın bulunduğu yerdir. `RINPL
 - **RinPlay kendini değerlendir** çalışma yöntemini [GELISIM.md](studio/GELISIM.md) §2 ile inceler. Doğrulanmış bir tekrarda veya aşama kapanışında §3'ü işlet. Bu çağrılar kendiliğinden yöntem değişikliği, kurulum veya onay oluşturmaz.
 - **RinPlay kontrol** için yalnız `node studio/rehber.mjs --kontrol` ile yerel bağlantı durumunu bildir. **RinPlay v1 R01 uygula** açıkça sunulmuş adımın izinli kısa onayıdır. Belirsiz sürüm veya maddeyi tamamlama. Kaldırma için ayrıca açık komut gerekir.
 
+## Mevcut oyunda önce incele
+
+“RinPlay incele”, “RinPlay kurmadan incele”, “RinPlay neler eksik?” ve “RinPlay ne katkı sağlayabilirsin?” için [MEVCUT.md](studio/MEVCUT.md) §1–4 ile salt okunur değerlendirme yap. Çalışan yönleri, kanıtlı eksikleri, bilinmeyenleri ve en yararlı öneriyi sohbette sun. Plan, durum, odak veya marka kaydı yazma. Kurulum veya entegrasyon yapma, test çalıştırma, kod değiştirme, uygulama onayı isteme. Ayrı bir **RinPlay uygulama planı hazırla** isteğinde [PLAN.md](studio/PLAN.md) geçerlidir.
+
+Kurulumsuz incelemede kullanıcının seçtiği oyun klasörü yalnız okuma hedefidir. Paket kökü ve aktarım hedefi değişmez. Hedefin geçerli talimatlarını koru. Başka oyun arama. Kök bilinmiyorsa sor. Genel incelemede Node varsa paket içinden `node studio/kontrol.mjs --hedef "../Oyun" --incele` komutunda örnek yolu doğrulanan hedefle değiştir. Konulu incelemede yalnız ilgili yolları oku. Başka paketin durumunu, marka kaydını veya onayını kullanma. Bu akışta aşağıdaki kayıt ve devam adımlarını çalıştırma.
+
 ## İlk karar
 
 1. Açıkça boş olduğu bilinen yeni klasörde “RinPlay başla.” veya “RinPlay oyun yapalım.” denmiş ve fikir verilmemişse yalnızca şu soruyu sor ve bekle. Bu yanıtta araştırma veya dosya oluşturma.
@@ -27,7 +33,7 @@ Türkçe yanıt ver. Paketin kendi kökü bu dosyanın bulunduğu yerdir. `RINPL
    Aklındaki oyun fikrini kendi cümlelerinle anlatır mısın?
 
 2. Bağlam bilinmiyorsa önce sessiz ve salt okunur biçimde hedefi, geçerli talimatları ve varsa kendi `docs/STATE.md` kaydını incele. İlk ayrımda Node varsa `node studio/kontrol.mjs --kisa` kullan. Yoksa yalnız gerekli dizinleri elle incele. `empty` ve kayıt yoksa ilk kuralı uygula. Fikir zaten verildiyse soruyu atla. `existing` geliştirme izidir. `uncertain` için görünen belge, dizin ve Git bağlamını doğrula. Hiçbirini yayın, yetki veya belirli bir oyun kanıtı sayma.
-3. **Yeni oyun** için `MASTER-PROMPT.txt` dosyasını oku. Fikir gelir gelmez ikinci komut beklemeden araştırmaya başla. **Mevcut oyun** için “RinPlay oyunu analiz edelim.”, “RinPlay projeyi incele.” veya karşılaştırma isteğinde `studio/MEVCUT.md` ve `studio/PLAN.md` ile salt okunur incelemeye geç. Mevcut oyunda “RinPlay başla.” ilk incelemeyi, bilinen çalışmada kaldığın yeri açar. Boş klasörde analiz istenirse hedefi doğrula. Mevcut oyun varken yeni oyun isteği, çelişen kayıtlar veya birden çok hedef varsa önce yerel kanıtları incele. Belirsizlik sürüyorsa tek odaklı soru sor. Çalışmayı sıfırlama.
+3. **Yeni oyun** için `MASTER-PROMPT.txt` dosyasını oku. Fikir gelir gelmez ikinci komut beklemeden araştırmaya başla. **Mevcut oyun** için “RinPlay oyunu analiz edelim.”, “RinPlay projeyi incele.” veya karşılaştırma isteğinde yukarıdaki salt okunur incelemeye geç. Mevcut oyunda “RinPlay başla.” ilk incelemeyi, bilinen çalışmada kaldığın yeri açar. Boş klasörde analiz istenirse hedefi doğrula. Mevcut oyun varken yeni oyun isteği, çelişen kayıtlar veya birden çok hedef varsa önce yerel kanıtları incele. Belirsizlik sürüyorsa tek odaklı soru sor. Çalışmayı sıfırlama.
 4. **Devam** için “RinPlay devam et.” komutunda kaydı, onay kapsamını, dersleri ve güncel dosyaları karşılaştır. Yalnız izinli işi sürdür. “RinPlay neredeyiz?”, “RinPlay raporu göster.” ve “RinPlay brifi göster.” sadece bilgi verir. “RinPlay araştırmayı yenile.” yeni bulguları ve etkisini gösterir. “RinPlay kısa komutları bağla.” yalnızca `BASLA.txt` içindeki iki yerel beceri yönlendirmesini ekleme isteğidir. Komutun anlamı belirsizse yazma.
 
 ## Her iki akışta
@@ -38,4 +44,4 @@ Türkçe yanıt ver. Paketin kendi kökü bu dosyanın bulunduğu yerdir. `RINPL
 - Önce yerel kanıtları ve izinli kaynakları kendin incele. Varsayımla eksik doldurma. Gözlem, beyan, hipotez, ölçüm ve bilinmeyeni ayır. Soruyu yalnızca başka yolla çözülemeyen karara indir. Türkiye önceliğini, ilgili dış pazarları, sahibinin keyfini, oyuncu faydasını, adil fiyatı ve kaliteyi koru.
 - `studio/UYGULAMA.md` ve `studio/VERI.md` içindeki ilgili kontrolleri uygula. Güncel resmî kaynakları doğrula. Logo, kılavuz, sürüm onayı ve tasarım niyetini önce ara. Bilinenleri yeniden isteme. Son onaylı logo ve varsa kılavuz gerçekten incelenmeden renk, efekt ve markalı çalışma yapma. `node studio/kontrol.mjs --marka` ile kaydı kontrol et.
 - Yeni oyunda onaylı güncel brif yalnız prototipi açar. Önceden motor, oyun kodu ve demo yok. Sahibinin oyun testini almadan üretim önerme. Mevcut oyunda sadece seçilen plan adımına verilen açık onay geçerli. İnceleme sırasında proje dosyalarına, kök talimatlara, becerilere ve Git'e yazma. Otomatik denetim izin vermez.
-- Anlamlı ilerlemeyi yalnız paket içindeki `docs/STATE.md` dosyasına kaydet. Akış, hedef, sürüm, kanıt, engel, onay kapsamı, son doğrulama ve sıradaki tek işi en fazla 40 satırda tut. Bilinmeyen kaydı veya bağlantıyı izleme, ezme. Salt okunur ortamda sohbetle yetin. Kişisel veri ve gizli bilgileri koru. Harcama, paylaşma, yayımlama ve canlı sisteme müdahale ayrı yetki gerektirir.
+- Salt okunur incelemelerde sohbette kal. Kayıtlı çalışmada anlamlı ilerlemeyi yalnız paket içindeki `docs/STATE.md` dosyasına kaydet. Akış, hedef, sürüm, kanıt, engel, onay kapsamı, son doğrulama ve sıradaki tek işi en fazla 40 satırda tut. Bilinmeyen kaydı veya bağlantıyı izleme, ezme. Salt okunur ortamda sohbetle yetin. Kişisel veri ve gizli bilgileri koru. Harcama, paylaşma, yayımlama ve canlı sisteme müdahale ayrı yetki gerektirir.

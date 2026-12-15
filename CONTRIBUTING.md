@@ -25,7 +25,7 @@ Arayüzle ilgili bir öneride oyuncunun hangi ekranda hangi eylemi yapamadığı
    git switch -c kurulum-belgesi
    ```
 
-2. Tek bir konuyu ele al. Kullanıcıyı etkileyen değişiklikler için [CHANGELOG.md](CHANGELOG.md) dosyasının **Yayımlanmamış** bölümüne Türkçe bir satır ekle. README'yi değiştiriyorsan alttaki İngilizce karşılığını da güncelle.
+2. Tek bir konuyu ele al. Kullanıcıyı etkileyen değişiklikler için [CHANGELOG.md](CHANGELOG.md) dosyasının **Yayımlanmamış** bölümüne Türkçe bir satır ekle. Kullanım değiştiyse README’nin Türkçe ve İngilizce bölümlerini, RINPLAY.md ve BASLA.txt içindeki ilgili adımları birlikte güncelle. GitHub About açıklamasının hâlâ doğru olduğunu kontrol et. Depo yönetim yetkin yoksa önerdiğin açıklamayı PR’a ekle.
 3. Aşağıdaki kontrollerden ilgili olanları çalıştır. Hata düzeltiyorsan mümkün olduğunda önce hatayı gösteren, düzeltmeden sonra geçen bir test ekle.
 4. **Her anlamlı değişikliği kısa bir Türkçe commit özetiyle kaydet ve kendi dalına push et.** Yalnız ilgili dosyaları ekle ve göndermeden önce farkı incele. Kurulum açıklaması için örnek bir gönderim aşağıdaki gibidir.
 

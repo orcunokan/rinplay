@@ -3,6 +3,7 @@ setlocal DisableDelayedExpansion
 set "NoDefaultCurrentDirectoryInExePath=1"
 if not exist "%~dp0RINPLAY.PAKET" goto missing
 echo RinPlay - Codex ve Claude Code icin yerel komut baglantilari
+echo Yalnizca inceleme icin baglanti gerekmiyor. BASLA.txt dosyasina bak.
 echo Oyun klasoru: "%~dp0.."
 echo Yalniz eksik .agents ve .claude rinplay becerileri eklenir.
 node.exe "%~dp0studio\bagla.mjs" --ekle

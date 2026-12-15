@@ -5,7 +5,7 @@ import { localFile, marker, packageRoot, release } from './yollar.mjs'
 
 const files = ['AGENTS.md','CLAUDE.md','BASLA.txt','MASTER-PROMPT.txt','BAGLA.cmd','RINPLAY.md','VERSION','LICENSE',
   ...['UYGULAMA.md','VERI.md','MEVCUT.md','PLAN.md','beceri.mjs','depo.mjs','kontrol.mjs',
-      'yollar.mjs','envanter.mjs','plan.mjs','bagla.mjs','kur.mjs','giris/SKILL.md','giris/claude.md',
+      'yollar.mjs','envanter.mjs','incele.mjs','plan.mjs','bagla.mjs','kur.mjs','giris/SKILL.md','giris/claude.md',
       'odak.mjs','alan.mjs','suzgec.mjs','SUZGEC.md','RAPOR.md','rapor.mjs','sonuc.mjs','rehber.mjs','GELISIM.md']
     .map(name => 'studio/' + name)]
 

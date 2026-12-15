@@ -1,6 +1,17 @@
-# RinPlay 0.1.0 tarama ölçümü
+# RinPlay 0.2.0 tarama ölçümü
 
-İlk karşılamada hızlı tarama, proje işareti kökteyken 0,835 ms ortanca sürede projeyi tanıdı. İşareti aynı ağacın üç dizin altına taşıdığımızda hızlı tarama **belirsiz** sonucu verdi. Bu durumda RinPlay hedefi doğrulamalı. Belirsiz bir klasör boş kabul edilmemeli.
+15 Aralık 2026 · macOS arm64, Darwin 25.5.0 · Node.js 24.24.0 · Her satır ve sürüm için 31 ölçüm
+
+Aynı makinede 0.1.0 etiketi ve 0.2.0 kaynaklarıyla çalıştırılan yerel envanter ölçümleri aşağıda yer alıyor. Her iki sürümde sınıflandırma ve JSON boyutu aynı kaldı.
+
+| Proje işareti | Tarama | Sonuç | 0.1.0 ortanca / p95 (ms) | 0.2.0 ortanca / p95 (ms) | JSON (bayt) |
+| --- | --- | --- | ---: | ---: | ---: |
+| Kökte | Tam | `existing` | 2,087 / 2,575 | 1,615 / 4,939 | 843 |
+| Kökte | Hızlı | `existing` | 0,087 / 0,148 | 0,077 / 0,124 | 58 |
+| Üç dizin aşağıda | Tam | `existing` | 1,943 / 2,247 | 1,606 / 2,010 | 858 |
+| Üç dizin aşağıda | Hızlı | `uncertain` | 0,884 / 0,999 | 0,710 / 0,839 | 213 |
+
+Ortancalar düştü. Kök işaretiyle tam taramanın p95 süresi ise yükseldi. Tek ölçüm dizisinden genel bir hız garantisi çıkarılamaz. Kurulumsuz incelemenin ek belge okumaları, rapor üretimi ve ajanın değerlendirmesi bu ölçümün dışındadır.
 
 ## Kendi bilgisayarında dene
 
@@ -12,7 +23,7 @@ node tools/benchmark.mjs
 
 Komut sistemin geçici dizininde ayrı bir örnek proje oluşturur, sonuçları JSON olarak yazdırır ve örnek projeyi temizler. Oyun dosyalarını kullanmaz. Karşılaştırılabilir sonuçlar için aynı bilgisayar, Node.js sürümü ve benzer sistem yüküyle çalıştır. Aynı sırada test paketini veya derlemeyi çalıştırma.
 
-## Örnek sonuç
+## 0.1.0 için önceki Windows ölçümü
 
 15 Aralık 2026 · Windows 10.0.19045 x64 · Node.js 24.11.1 · Her satır için 31 ölçüm
 

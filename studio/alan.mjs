@@ -29,6 +29,7 @@ export function folder(root,relative) {
   }
   return path
 }
+// Creates .alan and its Git exclusion. Read-only reviews must never call this helper.
 export function workspace() {
   const area = folder(packageRoot,'.alan')
   const ignore = localFile(area,'.gitignore')
