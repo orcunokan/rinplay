@@ -6,6 +6,7 @@ RinPlay'in kullanıcılara ve katkı verenlere yansıyan değişikliklerini bura
 
 ### Düzeltildi
 
+- iOS görsellerindeki @2x ve @3x gibi ölçek ekleri tek başına hassas dosya uyarısı oluşturmaz.
 - Kurulumsuz inceleme kayıt ve yedekleme kodunu veri dosyalarından ayırır. Adayları kaynak, test, belge ve üretilmiş dosya sırasıyla gösterir.
 - Yol haritasında `Open:`, `TODO`, `☐` ve numaralı açık kutucuklar da sayılır.
 

@@ -162,7 +162,9 @@ function scan(project, packageRoot, quick, groups) {
           if (rules?.isSymbolicLink()) skipped.links++
         } catch { skipped.unreadable++ }
       }
-      const flagged = sensitive.test(name)
+      const checkedName = entry.isFile() && name.includes('@')
+        ? name.replace(/@[123]x(?:~iphone|~ipad)?(?=\.(?:png|jpe?g|webp|heic)$)/i,'') : name
+      const flagged = sensitive.test(checkedName)
       if (external && (restricted || flagged || protectedFile.test(name))) {
         if (protectedFile.test(name) || sensitive.test(name.replace(moduleWord,'$1module')) ||
             (!entry.isDirectory() && !reviewSource.test(name))) {
