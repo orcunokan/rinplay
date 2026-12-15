@@ -1,0 +1,24 @@
+# Değişiklik günlüğü
+
+RinPlay'in kullanıcılara ve katkı verenlere yansıyan değişikliklerini burada sürüm ve tarih sırasıyla tutuyoruz. Yeni kayıtları [sürüm rehberine](RELEASING.md) göre ekle.
+
+## Yayımlanmamış
+
+## [0.1.0](https://github.com/orcunokan/rinplay/releases/tag/v0.1.0) · 2026-12-15
+
+### Eklendi
+
+- `RinPlay karşılaştır v1 R01` ile seçili adımın testleri, geri alma sonucu ve aynı koşullardaki önce/sonra ölçümleri. [Örnek rapor](ornekler/yeniden-dene.md)
+- Yerel taramayı tekrarlanabilir bir örnekte ölçen [hız testi](PERFORMANCE.md). Kök ve derin klasör senaryoları ayrı gösteriliyor.
+- Windows ve Ubuntu testleri, temiz kurulumla ZIP karşılaştırması, SHA-256 özeti ve yeniden üretilebilir paketleme.
+- MIT lisansı, Türkçe katkı rehberi, hata ve öneri formları, PR şablonu ve özel güvenlik bildirimi.
+
+### Değişti
+
+- Dağıtım için tek sürüm kaynağı `VERSION`. ZIP ve doğrulama dosyası GitHub Releases üzerinden sunuluyor.
+- Yeni kurulumda yerel plan ve yedek klasörleri paketin kendi Git dışlama kurallarına alındı.
+- Uygulama onayında eylem ve sürüm kontrolü sıkılaştırıldı. Salt rapor talebi adım onayı olarak kullanılamaz.
+
+### Geçiş
+
+[Önceki 6.2 paketi](https://github.com/orcunokan/rinplay/tree/3f9fceca670939865504426448829b3450293626) Git geçmişinde korunuyor. Yeni açık kaynak sürüm serisi `0.1.0` ile başlıyor. Oyunların plan numaraları bağımsızdır. Eski klasörü ve yerel bağlantıları yeni paketin üstüne taşımadan önce işi kapat, yedekleri koru ve yeni kurulumu ayrı bir proje kopyasında doğrula. Otomatik kayıt taşıma yok.

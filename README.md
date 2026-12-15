@@ -1,113 +1,179 @@
 # RinPlay
 
-**Mobil oyun ekipleri için yapay zekâ destekli geliştirme ve inceleme sistemi.**
+**Oyun fikrinden oynanabilir prototipe, çalışan oyundan ölçülebilir iyileştirmelere.**
 
-[6.2 paketini indir](https://github.com/orcunokan/rinplay/raw/refs/heads/main/dist/RinPlay-6.2.zip) · [Kurulum](#kurulum) · [Komutlar](#komutlar) · [English](#english)
+[0.1.0 paketini indir](https://github.com/orcunokan/rinplay/releases/download/v0.1.0/RinPlay-0.1.0.zip) · [SHA-256](https://github.com/orcunokan/rinplay/releases/download/v0.1.0/RinPlay-0.1.0.zip.sha256) · [Kurulum](#kurulum) · [Komutlar](#komutlar) · [Örnek rapor](ornekler/yeniden-dene.md) · [Katkı](CONTRIBUTING.md) · [English](#english)
 
-RinPlay, Codex veya Claude Code ile çalışır. Yeni bir oyun fikrini araştırmana, oynanabilir bir prototip planlamana ve mevcut oyununda önce neyi iyileştireceğine karar vermene yardımcı olur. Oyunun kendi motorunda geliştirmeye devam edersin.
+RinPlay, **Codex veya Claude Code** ile çalışan, özellikle mobil oyun ekipleri için geliştirilmiş bir açık kaynak araç setidir. Oyununu kendi motorunda geliştirmeye devam edersin. RinPlay inceleme, planlama, test ve geri alma adımlarını aynı proje içinde tutar.
 
-**Yeni bir oyunda** oynama fikrini sen anlatırsın. RinPlay, Türkiye öncelikli pazar araştırmasını, benzer oyunları, oyuncu ihtiyaçlarını ve teknik seçenekleri bir ürün brifinde toplar. İlk prototip için onayını bekler.
-
-**Mevcut bir oyunda** önce çalışan akışı inceler. Örneğin `RinPlay yeniden denemeyi incele` yazdığında kaybetme ekranından yeni tura giden yolu izler. Kodda gördüğü davranışla cihazda ölçülen sonucu ayırır. Nelerin korunacağını, önerdiği değişikliği ve bunu nasıl sınayacağını gösterir.
+| Nereden başlıyorsun? | İlk mesajın | Ne elde edersin? |
+| --- | --- | --- |
+| Yeni bir fikir | `RinPlay oyun yapalım` | Fikrinden yola çıkan pazar ve oyuncu araştırması, temel oyun döngüsü, başarı ölçütleri ve onayına sunulan bir prototip planı. |
+| Geliştirilen veya yayındaki bir oyun | `RinPlay oyunu analiz edelim` | Çalışan davranışların, risklerin ve kanıtların özeti. Her öneri için beklenen fayda, değişecek dosyalar, test ve geri dönüş planı. |
+| Belirli bir sorun | `RinPlay yeniden denemeyi incele` | Düğmeden sunucu yanıtına kadar ilgili akışın incelemesi, ölçülebilen gecikmeler ve eksik kanıtlar. |
 
 ## Kurulum
 
-1. [RinPlay 6.2 ZIP paketini indir](https://github.com/orcunokan/rinplay/raw/refs/heads/main/dist/RinPlay-6.2.zip). Arşivi ayrı bir yerde aç. İçindeki **`RinPlay/`** klasörünü boş bir oyun klasörüne veya mevcut projenin köküne koy. Hedefte zaten `RinPlay/` varsa dur. Üzerine yazmak eski kararları ve yedekleri riske atabilir.
-2. Kısa komutları her proje için bir kez bağla. **Windows'ta `RinPlay/BAGLA.cmd` dosyasına çift tıkla.** Terminal kullanıyorsan oyun kökünden aşağıdaki komutu çalıştır. İki yöntem de Node.js gerektirir.
+1. [Sürüm sayfasından](https://github.com/orcunokan/rinplay/releases/tag/v0.1.0) **RinPlay-0.1.0.zip** dosyasını indir. Ayrı bir yerde aç ve yalnızca **`RinPlay/`** klasörünü boş bir klasöre veya oyunun köküne koy. Hedefte aynı adlı klasör varsa birleştirme. Eski kayıtları ve yedekleri koru.
+2. Kısa komutları o proje için bir kez bağla. Node.js 24 ile test edildi. Windows'ta **`RinPlay/BAGLA.cmd`** dosyasına çift tıkla veya oyun kökünde şu komutu çalıştır.
 
    ```sh
    node RinPlay/studio/bagla.mjs --ekle
    ```
 
-3. Oyun kökünü Codex veya Claude Code ile aç. Yeni bir sohbete yalnızca **`RinPlay`** yaz. RinPlay kendini tanıtır ve projene uygun ilk adımı önerir.
+3. Oyun kökünde yeni bir Codex veya Claude Code sohbeti aç. **`RinPlay`** yaz. Sistem ne bulduğunu ve uygun ilk adımı söyler.
 
-Bağlantı aracı yalnız eksik olan `.agents/skills/rinplay/SKILL.md` ve `.claude/skills/rinplay/SKILL.md` dosyalarını oluşturur. Oyunun `AGENTS.md` ve `CLAUDE.md` dosyalarını korur. Çakışma varsa durur. Komut tanınmazsa Codex'te `$rinplay`, Claude Code'da `/rinplay` ile beceriyi seçebilirsin.
-
-> **Kaynak kodunu klonladıysan** veya GitHub'ın **Code → Download ZIP** seçeneğini kullandıysan, önce kaynak dizininden `node studio/kur.mjs "<oyun klasörü>"` çalıştır. Hedef klasör önceden var olmalı. Bu komut temiz bir `RinPlay/` paketi oluşturur. Ardından ikinci adımdan devam et.
+Klasörü kopyalamak her oturumda otomatik keşif sağlamaz. Bağlama işlemi oyun kökünde eksik olan `.agents/skills/rinplay/SKILL.md` ve `.claude/skills/rinplay/SKILL.md` dosyalarını ekler. Mevcut talimatlar korunur. Çakışmada işlem durur. Komut tanınmazsa Codex'te `$rinplay`, Claude Code'da `/rinplay` ile çağır. [Bağlantı ve elle kullanım](BASLA.txt)
 
 ## Komutlar
 
-| Yaz | Ne olur? |
+Bunları sohbete yaz. İlk sözcük **RinPlay** olmalı. Sorulan bir soruya yanıt verirken öneki tekrarlaman gerekmez.
+
+| Komut | Sonuç |
 | --- | --- |
-| `RinPlay` | Mevcut duruma uygun bir başlangıç önerir. |
-| `RinPlay başla` | Boş projede fikrini sorar. Kayıtlı çalışmada kaldığın yeri bulur. |
-| `RinPlay incele` | Oyunu değiştirmeden inceler ve bulguları önceliklendirir. |
-| `RinPlay menüyü incele` | Menüye ve doğrudan bağımlılıklarına odaklanır. |
-| `RinPlay durum` | Son kararı, engelleri ve sıradaki işi gösterir. |
-| `RinPlay devam` | İzin verilen işe kaldığın yerden devam eder. |
-| `RinPlay devret` | Ekip arkadaşın için sohbette kısa bir özet hazırlar. |
-| `RinPlay kendini değerlendir` | Tekrarlanan işleri ve test sonuçlarını inceleyip bir iyileştirme önerir. |
+| `RinPlay` · `RinPlay yardım` | Projeye göre ilk adımı önerir veya nasıl çalıştığını anlatır. |
+| `RinPlay başla` | Boş klasörde fikrini sorar. Mevcut projede incelemeyi veya kayıtlı işi açar. |
+| `RinPlay brif` · `RinPlay rapor` | Hazır brifi veya inceleme bulgularını gösterir. |
+| `RinPlay brif v1 onay, prototipi başlat` | Yalnız sunulan brifin ilk oynanabilir prototipini onaylar. |
+| `RinPlay incele` · `RinPlay menüyü incele` | Oyunun tamamını veya belirtilen konuyu ve doğrudan bağımlılıklarını inceler. |
+| `RinPlay v1 R01 uygula` | Sunulan planın yalnız seçili adımı için uygulama izni verir. |
+| `RinPlay karşılaştır v1 R01` | Önce/sonra ölçümlerini, testleri ve geri alma durumunu gösterir. Yeni test çalıştırmaz. |
+| `RinPlay v1 R01 geri al` | Mevcut farkı ve yedeği kontrol ederek ilgili adımı geri almayı ister. |
+| `RinPlay durum` · `RinPlay devam` | Son kararı gösterir veya izinli işi sürdürür. |
+| `RinPlay devret` · `RinPlay kendini değerlendir` | Sohbette ekip özeti hazırlar veya tekrarlanan işleri ve iyileştirme fırsatlarını inceler. |
 
-Komutlara **RinPlay** ile başla. Sorulara kendi cümlelerinle yanıt verebilirsin.
+`v1` planın sürümü, `R01` adımın kimliğidir. Kendi raporundaki değerleri kullan. Paket sürümü [VERSION](VERSION) dosyasında tutulur.
 
-## Değişiklikler nasıl uygulanır?
+## Oyun nasıl korunur?
 
-Mevcut oyunda `RinPlay v1 R01 uygula` yalnızca sana sunulan **v1** planındaki **R01** adımını onaylar. RinPlay değişikliği ayrı bir kopyada sınar, etkilenen dosyaları yedekler, gerekli farkı aktarır ve testi yeniden çalıştırır. İkinci test başarısız olursa geri yüklemeyi dener. Başka birinin değiştirdiği içerikle karşılaşırsa çakışmayı bildirir. Dosya kaldırma, yayın, harcama ve dış paylaşım ayrıca izin gerektirir.
+- **İnceleme sırasında** ajan önce mevcut kodu, testleri, tasarım kaynaklarını ve bulunabilen marka belgelerini inceler. Belirsizliği çözemediğinde sorar. Karar ve planlar `RinPlay/docs/`, adaylar ve yedekler `RinPlay/.alan/` içinde kalır.
+- **Onaydan sonra** seçilen dosyaların ve bağımlılıkların değişip değişmediğini kontrol eder. Aday ayrı kopyada sınanır. Test geçerse mevcut dosyalar yedeklenir, yalnız seçilen fark aktarılır ve test oyun dizininde tekrarlanır.
+- **Hata olursa** önceki içerikleri geri yüklemeyi dener. Başkasının yaptığı değişiklikle karşılaşırsa ilgili dosyayı ezmeden durur. Dosya kaldırma, canlı sistem, paylaşım ve yayın ayrı izin gerektirir.
 
-- Kararlar `RinPlay/docs/`, çalışma kopyaları ve yedekler `RinPlay/.alan/` içinde kalır. Bunları herkese açık depolardan ve oyun derlemesinden uzak tut. Başka bir projeye temiz ZIP'i ver.
-- Test komutları yerel makinede çalışır. İşletim sistemi düzeyinde yalıtım yoktur. Yalnız güvendiğin, yan etkilerini incelediğin testleri kullan ve bağımsız yedek tut.
+Testler bilgisayarındaki kullanıcı yetkileriyle çalışır. Güvendiğin testleri kullan, bağımsız yedek al ve RinPlay'i oyun derlemesinden çıkar. [Güvenlik ve kurtarma](SECURITY.md) · [Aktarım kuralları](studio/SUZGEC.md)
 
-## Geliştirme ve belgeler
+## Önce ve sonra
 
-Kaynak dizininde `node --test` ile testleri çalıştırabilirsin. Windows bağlantı testi Windows'ta, Codex keşif testi ise Codex CLI kuruluysa çalışır.
+**Kurgusal örnek** · Yeniden deneme süresi 1.180 ms'den 940 ms'ye düşüyor. Ancak bağlantı geri geldiğinde 20 denemeden ikisinde oyuncudan iki bilet kesiliyor. RinPlay aktarımı durduruyor. [Örnek raporu oku](ornekler/yeniden-dene.md)
 
-[Ürün rehberi](RINPLAY.md) · [Kurulum ayrıntıları](BASLA.txt) · [Mevcut oyun incelemesi](studio/MEVCUT.md) · [Plan ve onay](studio/PLAN.md) · [Test ve geri alma](studio/SUZGEC.md) · [Ekip devri ve öğrenme](studio/GELISIM.md)
+| Alan | Aynı koşullarda ne karşılaştırılır? |
+| --- | --- |
+| Arayüz ve istemci | Dokunma tepkisi, renk ve kontrast, bekleme geri bildirimi, kayıtların açılması |
+| Sunucu ve veri | Yinelenen istek, kopan bağlantı, ödül ve bakiye tutarlılığı |
+| Performans | Bekleme süresi, uzun kareler, bellek ve sunucu gecikmesi |
+| Testler | Hatanın tekrar üretimi, korunan davranış, olumsuz senaryolar ve denenmeyen durumlar |
+
+[Karşılaştırma aracı](studio/RAPOR.md) kayıtlı ölçümleri kullanır. Başlangıç verisi yoksa veya koşullar farklıysa kazanç hesaplamaz. Cihaz ve sunucu ölçümleri ilgili oyunun test ortamını gerektirir.
+
+## RinPlay ne kadar hızlı?
+
+1.000 yapay varlık içeren örnekte proje işareti kökteyken tam tarama ortancası **8,105 ms**, hızlı tarama **0,835 ms** oldu. JSON çıktısı 843 bayttan 58 bayta indi. İşaret üç klasör aşağıdayken hızlı tarama sınırına ulaştı ve **belirsiz** sonucu verdi. Bu durumda hedef ayrıca doğrulanır.
+
+Bu sonuçlar Windows'ta 31 tekrarlı yerel dosya taramasına aittir. Oyun FPS'i, toplam sohbet süresi ve token tüketimi ölçülmedi. [Ölçüm yöntemi, p95 ve tekrarlama adımları](PERFORMANCE.md)
+
+## Katkı ve sürümler
+
+[Hata bildir](https://github.com/orcunokan/rinplay/issues/new?template=hata.yml) · [Geliştirme öner](https://github.com/orcunokan/rinplay/issues/new?template=gelistirme.yml) · [Açık işler](https://github.com/orcunokan/rinplay/issues) · [Güvenlik sorunu bildir](SECURITY.md)
+
+Kaynak depoda Node.js 24 ile ek bağımlılık kurmadan doğrulayabilirsin.
+
+```sh
+node --test
+node tools/benchmark.mjs
+node tools/paket.mjs
+```
+
+Her anlamlı değişikliği **kısa bir Türkçe commit özetiyle** kaydet ve kendi dalına push et. Pull request'e önceki davranışı, yeni sonucu ve testleri ekle. Oyun kodunu veya yerel kayıtları paylaşma.
+
+[Katkı rehberi](CONTRIBUTING.md) · [Değişiklik günlüğü](CHANGELOG.md) · [Sürüm çıkarma](RELEASING.md) · [MIT lisansı](LICENSE)
 
 ---
 
 ## English
 
-**RinPlay is an AI-assisted development and review system for mobile game teams.**
+**RinPlay helps game teams take an idea to a playable prototype and evaluate changes to an existing game.**
 
-[Download RinPlay 6.2](https://github.com/orcunokan/rinplay/raw/refs/heads/main/dist/RinPlay-6.2.zip) · [Türkçe](#rinplay)
+[Download 0.1.0](https://github.com/orcunokan/rinplay/releases/download/v0.1.0/RinPlay-0.1.0.zip) · [SHA-256](https://github.com/orcunokan/rinplay/releases/download/v0.1.0/RinPlay-0.1.0.zip.sha256) · [Sample report](ornekler/yeniden-dene.md) · [Contribute](CONTRIBUTING.md) · [Türkçe](#rinplay)
 
-RinPlay works with Codex or Claude Code. It helps you explore a game idea, plan a playable prototype and decide what to improve in an existing game. You keep working in your own game engine.
+RinPlay is an open-source toolkit for **Codex and Claude Code**, designed especially for mobile game teams. Keep your existing engine. RinPlay helps you review the project, plan changes, test them and track how to roll them back.
 
-**For a new game**, describe what you want to play. RinPlay brings together market research focused on Türkiye, comparable games, player needs and technical options in a product brief. It waits for your approval before starting the first prototype.
-
-**For an existing game**, RinPlay first traces how the game works. For example, `RinPlay yeniden denemeyi incele` follows the path from losing a round to starting another. It distinguishes what the code shows from what someone measured on a device. It explains what to preserve, what to change and how to test the change.
+| Starting point | First message | What you get |
+| --- | --- | --- |
+| New idea | `RinPlay oyun yapalım` | Audience and market research, a core loop, success criteria and a prototype plan for approval. |
+| Work in progress or a live game | `RinPlay oyunu analiz edelim` | A review of current behavior and risks, with evidence, expected benefits, affected files, tests and rollback options. |
+| Specific problem | `RinPlay yeniden denemeyi incele` | A focused review of the retry flow from button press to server response, including measurable delays and gaps in evidence. |
 
 ### Setup
 
-1. [Download the RinPlay 6.2 ZIP](https://github.com/orcunokan/rinplay/raw/refs/heads/main/dist/RinPlay-6.2.zip). Extract it separately. Copy the **`RinPlay/`** folder into an empty game directory or the root of an existing project. If a `RinPlay/` folder already exists, stop before overwriting it. It may contain earlier decisions and backups.
-2. Enable short commands once per project. **On Windows, double-click `RinPlay/BAGLA.cmd`.** Alternatively, run the following command from the game root. Both options require Node.js.
+1. Download **RinPlay-0.1.0.zip** from the [release page](https://github.com/orcunokan/rinplay/releases/tag/v0.1.0). Extract it separately. Copy just the **`RinPlay/`** folder into an empty directory or your existing game root. If that folder exists, keep the old records and backups intact. Do not merge installations.
+2. Register the shortcuts once per game. Tested with Node.js 24. On Windows, double-click **`RinPlay/BAGLA.cmd`** or run this command from the game root.
 
    ```sh
    node RinPlay/studio/bagla.mjs --ekle
    ```
 
-3. Open the game root in Codex or Claude Code. Start a new chat and type **`RinPlay`**. It will introduce itself and suggest a first step for your project.
+3. Open a fresh Codex or Claude Code chat in the game root and type **`RinPlay`**. It will suggest the next step.
 
-The setup tool creates only the missing `.agents/skills/rinplay/SKILL.md` and `.claude/skills/rinplay/SKILL.md` files. It preserves the game's `AGENTS.md` and `CLAUDE.md` and stops on conflicts. If the tool does not recognize the command, select `$rinplay` in Codex or `/rinplay` in Claude Code.
-
-> **If you cloned the source** or used GitHub's **Code → Download ZIP**, run `node studio/kur.mjs "<game directory>"` from the source directory first. The destination must already exist. This creates a clean `RinPlay/` package. Continue with step 2.
+Copying the folder alone does not guarantee discovery. Registration adds the missing `.agents/skills/rinplay/SKILL.md` and `.claude/skills/rinplay/SKILL.md` files. It preserves existing project instructions and stops on conflicts. If discovery fails, use `$rinplay` in Codex or `/rinplay` in Claude Code. [Setup and manual use](BASLA.txt)
 
 ### Commands
 
-RinPlay's working language is Turkish. These examples use the same commands as the Turkish guide.
+The workflow and supporting guides are in Turkish. Start each new command with **RinPlay**. You can answer follow-up questions directly.
 
-| Type | What happens |
+| Chat message | Action |
 | --- | --- |
-| `RinPlay` | Suggests a starting point based on the project. |
-| `RinPlay başla` | Asks about your idea in a fresh project or locates your previous work. |
-| `RinPlay incele` | Reviews the game without changing it and prioritizes findings. |
-| `RinPlay menüyü incele` | Focuses on the menu and its direct dependencies. |
-| `RinPlay durum` | Shows the last decision, blockers and next task. |
-| `RinPlay devam` | Resumes work within the approved scope. |
-| `RinPlay devret` | Drafts a short team handoff in the chat. |
-| `RinPlay kendini değerlendir` | Reviews repeated work and test results, then suggests an improvement. |
+| `RinPlay` · `RinPlay yardım` | Suggest a starting point or explain how RinPlay works. |
+| `RinPlay başla` | Ask for an idea in a fresh folder, review an existing project or locate saved work. |
+| `RinPlay brif` · `RinPlay rapor` | Show the brief or findings. |
+| `RinPlay brif v1 onay, prototipi başlat` | Approve the first playable prototype for that brief. |
+| `RinPlay incele` · `RinPlay menüyü incele` | Review the game or focus on the menu and its direct dependencies. |
+| `RinPlay v1 R01 uygula` | Approve only the selected step of the presented plan. |
+| `RinPlay karşılaştır v1 R01` | Show recorded measurements, test outcomes and rollback status without running tests. |
+| `RinPlay v1 R01 geri al` | Request a rollback after checking current files and backups. |
+| `RinPlay durum` · `RinPlay devam` | Show status or resume approved work. |
+| `RinPlay devret` · `RinPlay kendini değerlendir` | Draft a handoff in chat or suggest improvements based on repeated work. |
 
-Start each command with **RinPlay**. You can answer follow-up questions in your own words.
+Use the plan version (`v1`) and step ID (`R01`) from your own report. The toolkit version lives in [VERSION](VERSION).
 
-### Applying changes
+### How changes reach the game
 
-For an existing game, `RinPlay v1 R01 uygula` approves only step **R01** of the **v1** plan you reviewed. RinPlay tests the change in a separate copy, backs up affected files, transfers the necessary changes and runs the test again. If the second test fails, it attempts to restore the previous files. It reports conflicts when someone else has changed the content. Removing files, publishing, spending money and sharing externally each require separate permission.
+- **Review** starts with existing code, tests, design assets and available brand guidelines. The agent asks about unresolved decisions. Plans stay in `RinPlay/docs/` and candidates and backups in `RinPlay/.alan/`.
+- **After approval**, RinPlay checks relevant files and dependencies, tests an isolated copy, backs up existing targets, transfers only approved differences and repeats the test in the game directory.
+- **On failure**, it attempts to restore previous contents. It stops on conflicting edits and preserves those files. Removal, live operations, external sharing and publishing require separate permission.
 
-- Decisions stay in `RinPlay/docs/`. Working copies and backups stay in `RinPlay/.alan/`. Keep both out of public repositories and game builds. Use the clean ZIP for another project.
-- Tests run locally without operating-system isolation. Use trusted tests whose side effects you have reviewed and maintain an independent backup.
+Tests run with your account's permissions. Review test commands, keep an independent backup and exclude RinPlay from game builds. [Security and recovery](SECURITY.md) · [Transfer rules](studio/SUZGEC.md)
 
-### Development and documentation
+### Before and after
 
-Run `node --test` from the source directory. The Windows setup test runs on Windows. The Codex discovery test requires the Codex CLI.
+**Fictional example** · Median retry time falls from 1,180 ms to 940 ms. Two out of 20 reconnect attempts charge the player twice. The candidate is rejected. [Read the full example](ornekler/yeniden-dene.md)
 
-[Product guide](RINPLAY.md) · [Setup details](BASLA.txt) · [Game review](studio/MEVCUT.md) · [Plans and approvals](studio/PLAN.md) · [Testing and rollback](studio/SUZGEC.md) · [Handoffs and learning](studio/GELISIM.md) · All linked guides are in Turkish.
+| Area | Compare under matching conditions |
+| --- | --- |
+| Front end and gameplay | Input feedback, color and contrast, waiting states, loading saved games |
+| Back end and data | Repeated requests, reconnects, rewards and balance consistency |
+| Performance | Wait time, slow frames, memory and server latency |
+| Tests | Reproduction, preserved behavior, failure cases and untested scenarios |
+
+The [report tool](studio/RAPOR.md) uses recorded measurements. It skips the delta if a baseline is missing or conditions differ. Device and server measurements require the game's own test environment.
+
+### How fast is RinPlay?
+
+With 1,000 synthetic assets and the project marker at the root, median scan time was **8.105 ms** for the full scan and **0.835 ms** for the quick scan. JSON output decreased from 843 to 58 bytes. Three levels down, the quick scan reached its limit and returned **uncertain**, requiring further inspection.
+
+The benchmark covers 31 local scans per case on Windows. It does not measure game FPS, end-to-end chat latency or token use. [Method, p95 and reproduction](PERFORMANCE.md)
+
+### Contributions and releases
+
+[Report a bug](https://github.com/orcunokan/rinplay/issues/new?template=hata.yml) · [Suggest an improvement](https://github.com/orcunokan/rinplay/issues/new?template=gelistirme.yml) · [Open issues](https://github.com/orcunokan/rinplay/issues) · [Report a security concern](SECURITY.md)
+
+Run these checks in the source repository with Node.js 24. No extra packages are required.
+
+```sh
+node --test
+node tools/benchmark.mjs
+node tools/paket.mjs
+```
+
+Use a **short Turkish commit summary** for each meaningful change and push it to your branch. Include previous behavior, results and tests in the pull request. Keep private game code and local records out of public submissions.
+
+[Contribution guide](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Release process](RELEASING.md) · [MIT license](LICENSE)

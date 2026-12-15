@@ -1,0 +1,30 @@
+name: Geliştirme öner
+description: Bir oyun geliştirme ihtiyacını, iş akışı iyileştirmesini veya belge önerisini paylaş.
+title: "[Öneri] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gerçek bir oyunu paylaşmadan, küçük ve anonim bir senaryo ile başlayabilirsin.
+        Güvenlik sorunu için [güvenlik rehberini](https://github.com/orcunokan/rinplay/blob/main/SECURITY.md) izle.
+  - type: textarea
+    id: ihtiyac
+    attributes:
+      label: Hangi işi yaparken nerede zorlanıyorsun?
+      description: Etkilenen oyuncuyu veya ekip üyesini ve mevcut davranışı anlat.
+      placeholder: "Bir menü değişikliğinden sonra eski ve yeni sürümde kaç dokunuş gerektiğini karşılaştırmak istiyorum."
+    validations:
+      required: true
+  - type: textarea
+    id: hedef
+    attributes:
+      label: İyileştirmeyi nasıl fark ederdin?
+      description: Beklediğin davranışı ve korunması gereken bir özelliği anlat. Teknik çözüm sunman gerekmiyor.
+      placeholder: "Raporda iki sürümün dokunma sayısını aynı görev için yan yana görmek istiyorum."
+    validations:
+      required: true
+  - type: textarea
+    id: deneme
+    attributes:
+      label: Nasıl sınayabiliriz?
+      description: Varsa küçük bir örnek, test önerisi veya ölçüt paylaş. Özel kod, ham günlük ve kişisel veri ekleme.

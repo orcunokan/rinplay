@@ -1,0 +1,38 @@
+name: Hata bildir
+description: Beklediğinden farklı çalışan bir RinPlay adımını anlat.
+title: "[Hata] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bu kayıt herkese açık olacak. Özel oyun dosyası, kişisel veri, anahtar, tam yerel yol veya ham günlük paylaşma.
+        Güvenlik sorunu için [güvenlik rehberini](https://github.com/orcunokan/rinplay/blob/main/SECURITY.md) izle.
+  - type: input
+    id: ortam
+    attributes:
+      label: Hangi ortamda oldu?
+      description: Bildiğin kadarıyla RinPlay sürümünü, işletim sistemini, kullandığın aracı ve gerekiyorsa Node.js sürümünü yaz.
+      placeholder: "Örneğin Windows, Codex, Node.js 24"
+  - type: textarea
+    id: adimlar
+    attributes:
+      label: Sorunu nasıl tekrarlayabiliriz?
+      description: Proje türünü ve kullandığın kısa komutu belirt. Anonim bir örnek yeterli.
+      placeholder: |
+        1. Boş bir klasöre örnek bir AGENTS.md ekledim.
+        2. RinPlay klasörünü kopyaladım.
+        3. BAGLA.cmd dosyasını çalıştırdım.
+    validations:
+      required: true
+  - type: textarea
+    id: sonuc
+    attributes:
+      label: Ne bekledin, ne oldu?
+      description: Gözlediğin farkı, varsa etkilediği dosya türünü ve kişisel bilgileri çıkarılmış kısa hata metnini yaz.
+    validations:
+      required: true
+  - type: textarea
+    id: karsilastirma
+    attributes:
+      label: Karşılaştırma yapabildiysen hangi sonuçları aldın?
+      description: Önceki çalışan sürümü veya aynı koşullarda yaptığın ölçümleri birimi ve tekrar sayısıyla ekleyebilirsin.
