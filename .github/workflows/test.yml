@@ -1,0 +1,55 @@
+name: Test ve paket doğrulama
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node --test
+      - run: node tools/paket.mjs
+      - name: Aynı girdilerle aynı paketin oluştuğunu doğrula
+        run: node tools/paket.mjs
+      - name: ZIP içeriğini temiz kurulum ve SHA-256 kaydıyla karşılaştır
+        shell: python
+        run: |
+          from hashlib import sha256
+          from pathlib import Path
+          from subprocess import run
+          from tempfile import TemporaryDirectory
+          from zipfile import ZipFile
+
+          version = Path("VERSION").read_text(encoding="utf-8").strip()
+          package = Path("dist") / f"RinPlay-{version}.zip"
+          digest = sha256(package.read_bytes()).hexdigest()
+          assert package.with_suffix(".zip.sha256").read_text() == f"{digest}  {package.name}\n"
+          with TemporaryDirectory() as tmp, ZipFile(package) as archive:
+              run(["node", "studio/kur.mjs", tmp], check=True)
+              files = {p.relative_to(tmp).as_posix(): p for p in Path(tmp).rglob("*") if p.is_file()}
+              assert sorted(archive.namelist()) == sorted(files)
+              assert archive.testzip() is None
+              assert archive.read("RinPlay/RINPLAY.PAKET") == f"RinPlay {version}\n".encode()
+              for name, path in files.items():
+                  assert name.startswith("RinPlay/") and not {".alan", "docs", ".git"} & set(path.relative_to(tmp).parts)
+                  text = path.read_text(encoding="utf-8")
+                  if name.endswith(".cmd"):
+                      text = text.replace("\n", "\r\n")
+                  assert archive.read(name) == text.encode(), name
