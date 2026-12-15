@@ -191,6 +191,15 @@ test('game-specific skill uses the host root and never replaces another pointer'
   assert.equal(readFileSync(join(project,location),'utf8'),'owner')
 })
 
+test('repo check distinguishes the parent repository from the game root', t => {
+  const {sandbox, install, run} = fixture(t)
+  install()
+  const init = spawnSync('git',['init','--quiet'],{cwd:sandbox,windowsHide:true})
+  if (init.error?.code === 'ENOENT') return t.skip('Git not installed')
+  assert.equal(init.status,0)
+  assert.match(run('kontrol',['--repo']),/Üst depo algılandı/)
+})
+
 test('repo check uses the game root and keeps remote details private', t => {
   const {project, root, install, run} = fixture(t)
   install()

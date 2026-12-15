@@ -214,8 +214,9 @@ test('interrupted operation leaves a recoverable journal and live locks are resp
 test('candidate directory links cannot redirect the transfer',t=>{
   const f = fixture(t)
   f.prepare()
-  renameSync(join(f.root,f.candidate),join(f.root,f.area+'stored'))
-  symlinkSync(f.root,join(f.root,f.candidate),'junction')
+  const target = join(f.root,f.area,'aday')
+  renameSync(target,join(f.root,f.area,'stored'))
+  symlinkSync(f.root,target,process.platform==='win32' ? 'junction' : 'dir')
   f.apply(1)
   assert.equal(f.read('a.txt'),'original')
 })

@@ -29,7 +29,8 @@ export function repoStatus() {
   if (top === undefined) return 'Git bulunamadı. Yerel durum doğrulanamadı.'
   if (!top) return 'Git kökü doğrulanamadı. Yeni klasör veya erişim sorunu olabilir. Önce dizini doğrula.'
   try {
-    if (realpathSync(top)!==root) return 'Üst depo algılandı. Hedefi netleştirmeden bağlama veya yeni depo başlatma.'
+    // Windows Git and Node can report different case or short/long directory names.
+    if (realpathSync.native(top)!==realpathSync.native(root)) return 'Üst depo algılandı. Hedefi netleştirmeden bağlama veya yeni depo başlatma.'
   } catch { return 'Git kökü doğrulanamadı.' }
   const remotes = git('remote')
   if (remotes === '') return 'Uzak depo yok. İlk kod öncesinde GitHub adresini veya özel depo tercihini sor.'

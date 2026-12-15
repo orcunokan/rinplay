@@ -19,6 +19,10 @@ RinPlay'in kullanıcılara ve katkı verenlere yansıyan değişikliklerini bura
 - Yeni kurulumda yerel plan ve yedek klasörleri paketin kendi Git dışlama kurallarına alındı.
 - Uygulama onayında eylem ve sürüm kontrolü sıkılaştırıldı. Salt rapor talebi adım onayı olarak kullanılamaz.
 
+### Düzeltildi
+
+- Windows'ta Git kökü ve oyun klasörü aynı yerin uzun ve kısa yollarıyla gösterildiğinde oluşabilen yanlış üst depo uyarısı giderildi. Linux'ta dizin bağlantısı testi düzeltildi.
+
 ### Geçiş
 
 [Önceki 6.2 paketi](https://github.com/orcunokan/rinplay/tree/3f9fceca670939865504426448829b3450293626) Git geçmişinde korunuyor. Yeni açık kaynak sürüm serisi `0.1.0` ile başlıyor. Oyunların plan numaraları bağımsızdır. Eski klasörü ve yerel bağlantıları yeni paketin üstüne taşımadan önce işi kapat, yedekleri koru ve yeni kurulumu ayrı bir proje kopyasında doğrula. Otomatik kayıt taşıma yok.
