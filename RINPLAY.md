@@ -8,7 +8,7 @@ RinPlay, bir oyun fikrini sınanabilir bir prototipe dönüştürmene ve çalı�
 
 RinPlay klasöründeki sohbette **RinPlay ../Oyun projesini kurmadan incele** yaz. Örnek yolu kendi oyun klasörünle değiştir. Ajan mevcut işleyişi, kanıtlı eksikleri ve belirsizlikleri ayırır. Oyunda veya pakette kayıt açmadan en yararlı ilk adımı önerir.
 
-Yalnızca dosya ve teknoloji işaretlerini görmek için RinPlay klasöründe `node studio/kontrol.mjs --hedef "../Oyun" --incele` çalıştır. [Ön incelemenin kapsamı](studio/MEVCUT.md)
+Yalnızca dosya ve teknoloji işaretlerini görmek için RinPlay klasöründe `node studio/kontrol.mjs --hedef "../Oyun" --incele` çalıştır. Komutun sonuna `--json` eklersen sonuçları yapılandırılmış olarak alırsın. İnceleme açık kutucukları, `Open:`, `TODO` ve `☐` satırlarını bulur. Kayıt ve devam akışında varsa ilgili kaynak dosyasından başlar. [Ön incelemenin kapsamı](studio/MEVCUT.md)
 
 ## İlk dakikan
 
