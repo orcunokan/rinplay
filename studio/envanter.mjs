@@ -2,7 +2,7 @@
 import { lstatSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
 
-const sourceFiles = new Set(['AGENTS.md', 'CLAUDE.md', 'BASLA.txt', 'MASTER-PROMPT.txt', 'RINPLAY.md', 'BAGLA.cmd', 'studio', 'test', 'dist'])
+const sourceFiles = new Set(['AGENTS.md', 'CLAUDE.md', 'BASLA.txt', 'MASTER-PROMPT.txt', 'RINPLAY.md', 'BAGLA.cmd', 'studio', 'test', 'dist', 'tools', 'ornekler', 'VERSION', 'LICENSE'])
 const generated = /^(node_modules|vendor|build|dist|out|obj|bin|target|library|cache|temp|tmp|logs|pods|deriveddata|binaries|intermediate|saved|generated|venv|__pycache__|coverage)$/i
 const sensitive = /[\x00-\x1f@]|(?:^|[._ -])(?:env|secrets?|credentials?|passwords?|passwd|tokens?|keys?|private|users?|userdata|uploads|dumps?|backups?|saves?|keystore|id_rsa|certs?|certificates?|service[-_]?account|google-services|GoogleService-Info)(?:[._ -]|$)|\.(?:pem|pfx|p12|jks|cer|mobileprovision|sqlite\d*|db)$/i
 const signals = {

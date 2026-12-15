@@ -16,6 +16,7 @@ RinPlay, bir oyun fikrini sınanabilir bir prototipe dönüştürmene ve çalı�
 | Yeni bir oyun düşünmek | `RinPlay başla` |
 | Çalışan oyunu değerlendirmek | `RinPlay incele` |
 | Tek bir konuya odaklanmak | `RinPlay menüyü incele` |
+| Bir adımın [önce/sonra raporunu](studio/RAPOR.md) almak | `RinPlay karşılaştır v1 R01` |
 | Son kararı öğrenmek | `RinPlay durum` |
 | Kaldığın yerden sürdürmek | `RinPlay devam` |
 | Bir ekip arkadaşına işi özetlemek | `RinPlay devret` |

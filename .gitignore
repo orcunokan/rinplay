@@ -6,9 +6,8 @@
 /.claude/
 /.codex/
 
-# Yalnızca denetlenen taşınabilir paketi yayımla
-/dist/*
-!/dist/RinPlay-6.2.zip
+# Taşınabilir paketler GitHub Releases üzerinden yayımlanır
+/dist/
 
 # Yerel dosyalar ve kimlik bilgileri
 .env

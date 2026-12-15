@@ -1,4 +1,6 @@
-# RinPlay 6.2
+# RinPlay
+
+RinPlay'in kendi kaynak deposunda sürüm için `VERSION`, katkı için `CONTRIBUTING.md` ve yayın için `RELEASING.md` kullan. Her anlamlı değişikliği test et, Türkçe kısa bir commit özetiyle kaydet ve yetkili dala gönder. Bu kural üzerinde çalışılan oyunlara gönderim izni vermez.
 
 ## Ne zaman devreye girer?
 
@@ -14,6 +16,7 @@ Türkçe yanıt ver. Paketin kendi kökü bu dosyanın bulunduğu yerdir. `RINPL
 - **RinPlay nedir**, **RinPlay yardım**, **RinPlay tanıt** için [RINPLAY.md](RINPLAY.md) içinden soruyla ilgili kısa yanıt ver. Projeyi tarama. Yalnızca soru sorulmuşsa iş başlatma.
 - **RinPlay başla** aşağıdaki hedef ayrımını yapar. **RinPlay yeni** yeni oyun, **RinPlay incele** veya **RinPlay analiz** mevcut oyun incelemesidir. Konu belirtilmişse yalnız konuyu ve doğrudan bağımlılıklarını incele.
 - **RinPlay durum**, **RinPlay rapor** ve **RinPlay brif** yalnız ilgili bilgiyi gösterir. **RinPlay devam** sıradaki izinli işi sürdürür. **RinPlay devret** mevcut karar, kanıt, risk ve sıradaki işi [GELISIM.md](studio/GELISIM.md) §1 uyarınca sohbet içinde özetler. Dışarıya gönderme.
+- **RinPlay karşılaştır v1 R01** için [RAPOR.md](studio/RAPOR.md) ile yalnız belirtilen adımın testlerini, geri alma durumunu ve varsa aynı koşullardaki önce/sonra ölçümlerini göster. Yeni test çalıştırma.
 - **RinPlay kendini değerlendir** çalışma yöntemini [GELISIM.md](studio/GELISIM.md) §2 ile inceler. Doğrulanmış bir tekrarda veya aşama kapanışında §3'ü işlet. Bu çağrılar kendiliğinden yöntem değişikliği, kurulum veya onay oluşturmaz.
 - **RinPlay kontrol** için yalnız `node studio/rehber.mjs --kontrol` ile yerel bağlantı durumunu bildir. **RinPlay v1 R01 uygula** açıkça sunulmuş adımın izinli kısa onayıdır. Belirsiz sürüm veya maddeyi tamamlama. Kaldırma için ayrıca açık komut gerekir.
 

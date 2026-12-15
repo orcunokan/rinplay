@@ -59,7 +59,7 @@ Görsel çalışmadan önce sahibinin tasarım niyetini doğrula. [UYGULAMA.md](
 2. Başlamadan hemen önce hedefi, yerel farkları, kanıtları ve bağımlılıkları tekrar kontrol et. Planın dayanağı değişmişse dur, etkilenen kısmı yeniden sun ve güncel onay al. Başka birinin düzenlemesini geri alma veya üzerine yazma.
 3. Mevcut mimariyi koru. [SUZGEC.md](SUZGEC.md) uyarınca yalnız paket içindeki adayda çalış. Önce korunacak davranış için başlangıç sonucunu al. Onaylı en küçük değişikliği yapıp aynı kontrolü tekrarla. Yalnız testten geçen gerekli farkı yedekli olarak aktar. Yayındaki oyunlarda eski kayıt, eski istemci, önceki satın alımlar ve geri dönüş uyumluluğunu ayrıca doğrula. Veri geçişi gerekiyorsa önce izinli test kopyasında geri yüklemeyi sına.
 4. Beklenmeyen etki, başarısız kabul testi veya kapsam artışı halinde sonraki adıma geçme. Yalnızca yetkili ve güvenli geri dönüşü uygula. Canlı veri, dağıtım, ücretli işlem, dış paylaşım ve uzak depoya gönderim için ayrı açık yetki gerekir.
-5. Değişenleri, korunan davranışları ve devam eden riskleri raporla. Her kontrol için “geçti”, “kaldı” veya “denenmedi” sonucunu dayanağıyla ver. Tasarım veya oynanış değiştiyse sahibinin gerçek deneyimini al. Sonucu önceki karşılaştırmayla ilişkilendir ve sıradaki karar için `docs/STATE.md` kaydını güncelle.
+5. Her adım sonunda [RAPOR.md](RAPOR.md) ile önceki durumu, adayı ve aktarım sonrasını karşılaştır. Korunan davranışları ve devam eden riskleri raporla. Her kontrol için “geçti”, “kaldı” veya “denenmedi” sonucunu dayanağıyla ver. Tasarım veya oynanış değiştiyse sahibinin gerçek deneyimini al. Sonucu önceki karşılaştırmayla ilişkilendir ve sıradaki karar için `docs/STATE.md` kaydını güncelle.
 
 ## 6. Proje içinde öğren
 

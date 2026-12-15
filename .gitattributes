@@ -4,3 +4,6 @@
 *.mjs text eol=lf
 *.cmd text eol=crlf
 *.zip binary
+VERSION text eol=lf
+LICENSE text eol=lf
+*.yml text eol=lf

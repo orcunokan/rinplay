@@ -1,4 +1,4 @@
-# RinPlay 6.2 • Dosya seçimi ve güvenli aktarım
+# RinPlay • Dosya seçimi ve güvenli aktarım
 
 Komutlar RinPlay dizininden çalışır. Kullanıcının sohbet komutları RinPlay ile başlar. Araçları ajan çalıştırır.
 

@@ -1,6 +1,6 @@
 // No chat, network, or write access. Only read the context needed for a first greeting.
-import { readFileSync, readdirSync, statSync } from 'node:fs'
-import { join } from 'node:path'
+import { readFileSync, statSync } from 'node:fs'
+import { assess } from './sonuc.mjs'
 import { packageRoot, project, portable, release, localFile } from './yollar.mjs'
 import { inventory } from './envanter.mjs'
 
@@ -14,40 +14,8 @@ function registration(base, template) {
   } catch { return 'doğrulanamadı' }
 }
 
-// Summarize a single step's evidence. Never inspect game files, backups or test logs.
-function assess(version,step) {
-  if (!/^v[1-9]\d{0,7}$/.test(version) || !/^R\d{2,4}$/.test(step)) throw Error('Sürüm ve adım gerekli.')
-  const base = '.alan/'+version+'/'+step+'/'
-  function record(file) {
-    const path = localFile(packageRoot,base+file)
-    if (!path) return null
-    if (statSync(path).size > 16384) throw Error('Beklenmeyen kayıt boyutu.')
-    return JSON.parse(readFileSync(path,'utf8'))
-  }
-  const restored = record('GERI.json')?.status === 'restored'
-  const done = !!record('GECTI.json')?.date
-  const counts = {attempts:0,candidateFailed:0,gameFailed:0,passed:0,incomplete:0}
-  localFile(packageRoot,base+'deneme/.check')
-  let names
-  try { names = readdirSync(join(packageRoot,base,'deneme'),{withFileTypes:true}) }
-  catch (e) {
-    if (e.code !== 'ENOENT') throw e
-    names = []
-  }
-  for (const entry of names) {
-    if (!entry.isDirectory() || !/^[a-f0-9-]{36}$/.test(entry.name)) continue
-    if (++counts.attempts > 50) throw Error('50 deneme sınırı aşıldı. İlgili denemeyi ayrıca incele.')
-    const test = phase => {
-      const data = record('deneme/'+entry.name+'/TEST-'+phase+'.json')
-      return data?.phase === phase ? data.passed : undefined
-    }
-    const first = test('aday')
-    const second = test('oyun')
-    if (first === false && second === undefined) counts.candidateFailed++
-    else if (first === true && second === false) counts.gameFailed++
-    else if (first === true && second === true) counts.passed++
-    else counts.incomplete++
-  }
+function evaluate(version,step) {
+  const {counts,done,restored} = assess(version,step)
   console.log(JSON.stringify({version,step,...counts,done,restored}))
   if (counts.gameFailed) console.log('Aday ve oyun ortamlarının farklarını araştır.')
   else if (counts.incomplete || (done && !counts.passed)) console.log('Eksik veya tutarsız kanıtı incele.')
@@ -58,7 +26,7 @@ function assess(version,step) {
 
 function guide() {
   const [arg,...rest] = process.argv.slice(2)
-  if (portable && arg === '--degerlendir' && rest.length === 2) return assess(...rest)
+  if (portable && arg === '--degerlendir' && rest.length === 2) return evaluate(...rest)
   if (!portable || rest.length || ![undefined,'--kontrol'].includes(arg)) {
     throw Error('Oyun klasöründeki RinPlay paketini kullan.')
   }

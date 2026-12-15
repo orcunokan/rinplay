@@ -3,10 +3,10 @@ import { constants, copyFileSync, lstatSync, mkdirSync, realpathSync, writeFileS
 import { dirname, join, resolve } from 'node:path'
 import { localFile, marker, packageRoot, release } from './yollar.mjs'
 
-const files = ['AGENTS.md','CLAUDE.md','BASLA.txt','MASTER-PROMPT.txt','BAGLA.cmd','RINPLAY.md',
+const files = ['AGENTS.md','CLAUDE.md','BASLA.txt','MASTER-PROMPT.txt','BAGLA.cmd','RINPLAY.md','VERSION','LICENSE',
   ...['UYGULAMA.md','VERI.md','MEVCUT.md','PLAN.md','beceri.mjs','depo.mjs','kontrol.mjs',
       'yollar.mjs','envanter.mjs','plan.mjs','bagla.mjs','kur.mjs','giris/SKILL.md','giris/claude.md',
-      'odak.mjs','alan.mjs','suzgec.mjs','SUZGEC.md','rehber.mjs','GELISIM.md']
+      'odak.mjs','alan.mjs','suzgec.mjs','SUZGEC.md','RAPOR.md','rapor.mjs','sonuc.mjs','rehber.mjs','GELISIM.md']
     .map(name => 'studio/' + name)]
 
 try {
@@ -27,6 +27,7 @@ try {
     if (dir !== root) mkdirSync(dir)
   }
   for (const [source, dest] of jobs) copyFileSync(source, dest, constants.COPYFILE_EXCL)
+  writeFileSync(join(root,'.gitignore'), '/docs/\n/.alan/\n', {flag:'wx'})
   writeFileSync(join(root, marker), release+'\n', {flag:'wx'})
   console.log('RinPlay hazır. Windows’ta RinPlay/BAGLA.cmd dosyasını bir kez çalıştır. Yeni sohbete RinPlay yaz.')
 } catch (e) {

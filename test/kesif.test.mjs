@@ -19,8 +19,9 @@ test('Codex discovers the project RinPlay entry without a root AGENTS.md',async 
   mkdirSync(cwd)
   mkdirSync(home)
   t.after(()=>{
-    assert.equal(dirname(realpathSync(dir)),base)
-    rmSync(dir,{recursive:true,maxRetries:4,retryDelay:150})
+    assert.equal(realpathSync(dir),dir)
+    assert.equal(dirname(dir),base)
+    rmSync(dir,{recursive:true,maxRetries:8,retryDelay:200})
   })
   const installer = fileURLToPath(new URL('../studio/kur.mjs', import.meta.url))
   for(const args of [[installer,cwd],['RinPlay/studio/bagla.mjs','--ekle']]){
@@ -29,7 +30,7 @@ test('Codex discovers the project RinPlay entry without a root AGENTS.md',async 
   const child = spawn('codex',['app-server'],{
     cwd,windowsHide:true,env:{...process.env,CODEX_HOME:home},stdio:['pipe','pipe','ignore']
   })
-  const exited = once(child,'exit')
+  const closed = once(child,'close')
   const lines = createInterface({input:child.stdout})
   const timer = setTimeout(()=>child.kill(),15000)
   const send = obj => child.stdin.write(JSON.stringify(obj)+'\n')
@@ -56,7 +57,8 @@ test('Codex discovers the project RinPlay entry without a root AGENTS.md',async 
     clearTimeout(timer)
     lines.close()
     child.stdin.end()
-    if(child.exitCode===null) child.kill()
-    await exited
+    // Allow Codex to release its working directory and database handles on EOF.
+    const stop = setTimeout(()=>child.kill(),3000)
+    try { await closed } finally { clearTimeout(stop) }
   }
 })

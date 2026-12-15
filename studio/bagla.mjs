@@ -1,7 +1,7 @@
 // Optional project discovery. No changes to existing files, no global settings.
 import { lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { localFile, packageRoot, project, portable, release } from './yollar.mjs'
+import { localFile, packageRoot, project, portable } from './yollar.mjs'
 
 function prepare(base, source) {
   const content = readFileSync(localFile(packageRoot, 'studio/giris/' + source))
@@ -31,8 +31,8 @@ try {
     throw Error('Oyun kökünde node RinPlay/studio/bagla.mjs [--ekle] kullan.')
   }
   const entry = localFile(packageRoot,'AGENTS.md')
-  if (!entry || readFileSync(entry,'utf8').split(/\r?\n/,1)[0] !== '# '+release ||
-      !['RINPLAY.md','studio/rehber.mjs','studio/GELISIM.md','studio/kontrol.mjs'].every(name=>localFile(packageRoot,name))) {
+  if (!entry || readFileSync(entry,'utf8').split(/\r?\n/,1)[0] !== '# RinPlay' ||
+      !['RINPLAY.md','studio/rehber.mjs','studio/sonuc.mjs','studio/rapor.mjs','studio/RAPOR.md','studio/GELISIM.md','studio/kontrol.mjs'].every(name=>localFile(packageRoot,name))) {
     throw Error('RinPlay eksik veya sürümler karışmış. Temiz paketi kontrol et.')
   }
   const jobs = [prepare('.agents','SKILL.md'), prepare('.claude','claude.md')].filter(Boolean)

@@ -42,7 +42,7 @@ function fixture(t) {
   function match(id='R01') {
     const output = check(2,id)
     const fingerprint = output.match(/SHA-256 ([0-9a-f]{64})/)[1]
-    return {version:'v1',step:id,scope:'improvement',message:'RinPlay v1 ' + id + ' test',date:'2026-02-01',fingerprint}
+    return {version:'v1',step:id,scope:'improvement',message:'RinPlay v1 ' + id + ' uygula',date:'2026-02-01',fingerprint}
   }
   return {root,docs,check,write,record,plan,step,match,run}
 }
@@ -81,11 +81,13 @@ test('prototype records, wrong commands and missing IDs do not match a plan step
   const {check,record,match} = fixture(t)
   const a = match()
   for (const bad of [{scope:'prototype'},{version:'v2'},{step:'R02'},{date:'2026-02-30'},
-    {message:'v1 R01'},{message:'RinPlayX v1 R01'},{message:'RinPlay v1 R010'}]) {
+    {message:'v1 R01 uygula'},{message:'RinPlayX v1 R01 uygula'},{message:'RinPlay v1 R010 uygula'},
+    {message:'RinPlay karşılaştır v1 R01'},{message:'RinPlay v1 R01 uygulama'},
+    {message:'RinPlay v1 R01 uygula?'},{message:'RinPlay v1 v2 R01 uygula'}]) {
     record('ONAY-R01.json',{...a,...bad})
     check(1,'R01')
   }
-  record('ONAY-R01.json',{...a,message:' RİNPLAY, v1 r01 test.'})
+  record('ONAY-R01.json',{...a,message:' RİNPLAY, v1 r01 adımını onaylıyorum, uygula.'})
   check(0,'R01')
   check(1,'R09')
 })
@@ -142,15 +144,15 @@ test('new-game prototype checks remain separate from existing-game plans',t=>{
       ...fields('designInput originality firstTest client backend performance sources motionPlan')},
     tests:['parity','edge'].map(goal=>({goal,evidence:['K01'],...fields('need solution target method ifFail')})),markets:[]})
   const fingerprint = run(2).match(/SHA-256 ([0-9a-f]{64})/)[1]
-  const a = {version:'v1',date:'2026-02-01',scope:'prototype',message:'RinPlay brif v1 test',fingerprint}
-  write(docs+'ONAY.json',{...a,message:'v1 test'})
+  const a = {version:'v1',date:'2026-02-01',scope:'prototype',message:'RinPlay brif v1 onay, prototipi başlat',fingerprint}
+  write(docs+'ONAY.json',{...a,message:'RinPlay brif v1 göster'})
   run(1)
   write(docs+'ONAY.json',a)
   run(0)
   const step = {id:'R01',type:'change',files:['new.txt','smoke.mjs'],command:['node','smoke.mjs'],
     blockers:[],brand:false,...fields('evidence action keep benefit risk test stop rollback')}
   record('PLAN.json',{version:'v1',target:'Test',watch:[],prototype:fingerprint,blockers:[],steps:[step]})
-  record('ONAY-R01.json',{...a,scope:'improvement',message:'RinPlay v1 R01 test',step:'R01',
+  record('ONAY-R01.json',{...a,scope:'improvement',message:'RinPlay v1 R01 uygula',step:'R01',
     fingerprint:run(2,'--plan','v1').match(/SHA-256 ([0-9a-f]{64})/)[1]})
   run(0,'--suzgec','hazirla','v1','R01')
   write('RinPlay/.alan/v1/R01/aday/new.txt','test')

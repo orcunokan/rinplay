@@ -1,4 +1,4 @@
-RinPlay 6.2
+RinPlay
 Mobil oyun ekipleri için yapay zekâ destekli geliştirme ve inceleme sistemi
 
 İLK KURULUM
@@ -20,6 +20,7 @@ KISA KOMUTLAR
    RinPlay incele
    RinPlay devam
    RinPlay durum
+   RinPlay karşılaştır v1 R01
    RinPlay yardım
 
 BAĞLANTI NASIL ÇALIŞIR?

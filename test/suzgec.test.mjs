@@ -45,14 +45,15 @@ function fixture(t,{after='',remove=true,permit=true}={}) {
   write(docs+'PLAN.json',{version:'v1',target:'test',watch:['tests/check.mjs'],blockers:[],steps:[step]})
   const fingerprint = run(2,cli,'--plan','v1','R01').match(/SHA-256 ([a-f0-9]{64})/)[1]
   write(docs+'ONAY-R01.json',{version:'v1',step:'R01',scope:'improvement',date:'2026-01-01',fingerprint,
-    message:'RinPlay v1 R01 test'+(permit ? ' kaldır':'')})
+    message:'RinPlay v1 R01 '+(permit ? 'listedekileri kaldır ve ':'')+'uygula'})
   function prepare() {
     flow('hazirla')
     write(candidate+'a.txt','changed')
     write(candidate+'new.txt','new')
     write(candidate+'extra.txt','unplanned')
   }
-  return {root,area,candidate,cli,run,flow,apply,prepare,read,write,present}
+  const report = (code=0,id='R01')=>run(code,'RinPlay/studio/rapor.mjs','v1',id)
+  return {root,area,docs,candidate,cli,run,flow,apply,prepare,read,write,present,report}
 }
 
 test('only tested deltas reach the project, removal is archived and rollback is reversible',t=>{
@@ -68,7 +69,14 @@ test('only tested deltas reach the project, removal is archived and rollback is 
   assert.equal(statSync(file).ctimeMs,stamp)
   assert.ok(!f.present('extra.txt') && !f.present('old.txt') && !f.present(f.area+'yedek/same.txt'))
   assert.equal(f.read(f.area+'yedek/old.txt'),'old')
+  const report = f.report()
+  assert.match(report,/iki test de geçti/)
+  assert.match(report,/Eklenen 1 · Değişen 1 · Kaldırılan 1/)
+  assert.match(report,/aday geçti \([\d.]+ ms\)/)
+  assert.match(report,/oyun geçti \([\d.]+ ms\)/)
+  assert.match(report,/Kazanç hesaplanmadı/)
   f.flow('geri')
+  assert.match(f.report(),/Geri alındı/)
   assert.equal(f.read('a.txt'),'original')
   assert.equal(f.read('old.txt'),'old')
   assert.ok(!f.present('new.txt'))
@@ -86,6 +94,42 @@ test('failing candidate, missing output, wrong command and stale base never touc
   f.apply(1)
   assert.equal(f.read('a.txt'),'owner')
   assert.ok(!f.present(f.area+'ISLEM.json') && f.present('old.txt'))
+})
+
+test('report compares only measurements with the same conditions and discloses missing evidence',t=>{
+  const f = fixture(t)
+  const before = {value:1180,n:30,condition:'C1',evidence:'K1'}
+  const after = {...before,value:940,evidence:'K2'}
+  const row = {area:'performance',name:'Bekleme',unit:'ms',goal:'max',target:1000,before,after}
+  const path = f.docs+'OLCUM-R01.json'
+  f.write(path,{version:'v1',step:'R01',metrics:[
+    row,{...row,area:'frontend',before:null},
+    {...row,area:'backend',after:{...after,condition:'C2'}},
+    {...row,area:'test',goal:'min',target:1050}
+  ]})
+  const data = f.read(path)
+  const report = f.report()
+  assert.match(report,/Doğrulanmış aktarım yok/)
+  assert.match(report,/1180 .*K1.*940 .*K2.*-240 \| geçti/)
+  assert.match(report,/İstemci .*denenmedi.*— \| eksik ölçüm/)
+  assert.match(report,/Sunucu .*— \| koşullar farklı/)
+  assert.match(report,/Test .*≥ 1050.*-240 \| kaldı/)
+  assert.equal(f.read(path),data)
+  assert.ok(!f.present(f.area))
+  assert.match(f.report(0,'R02'),/Kazanç hesaplanmadı/)
+})
+
+test('report refuses unsafe, malformed or mismatched records without leaking their contents',t=>{
+  const f = fixture(t)
+  const file = f.docs+'OLCUM-R01.json'
+  f.report(1,'../R01')
+  for (const data of ['private-data',{version:'v1',step:'R02',metrics:[]},
+    {version:'v1',step:'R01',metrics:[{name:'private-data|\n'}]}]) {
+    f.write(file,data)
+    assert.doesNotMatch(f.report(1),/private-data/)
+  }
+  f.write(f.area+'ISLEM.json',{changes:[],seal:'private-data'})
+  assert.doesNotMatch(f.report(1),/private-data/)
 })
 
 test('removal requires explicit approval',t=>{
@@ -126,6 +170,7 @@ test('failed post-check restores previous contents automatically',t=>{
   assert.equal(stats.gameFailed,1)
   assert.equal(stats.restored,true)
   assert.equal(stats.passed,0)
+  assert.match(f.report(),/Geri alındı\.[\s\S]*oyun kaldı/)
   assert.doesNotMatch(summary,/original|a\.txt|old\.txt/)
 })
 test('only assess the named step, do not invent success or expose corrupt data',t=>{
@@ -145,6 +190,7 @@ test('third-party writes survive rollback, recovery can resume after conflict re
   assert.equal(f.read('old.txt'),'old')
   assert.ok(!f.present('new.txt'))
   f.flow('durum',2)
+  assert.match(f.report(),/yarım işlem/)
   f.write('a.txt','changed')
   f.flow('kurtar')
   f.flow('durum')

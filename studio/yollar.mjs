@@ -4,7 +4,11 @@ import { fileURLToPath } from 'node:url'
 
 export const packageRoot = realpathSync(fileURLToPath(new URL('../', import.meta.url)))
 export const marker = 'RINPLAY.PAKET'
-export const release = 'RinPlay 6.2'
+export const version = readFileSync(localFile(packageRoot,'VERSION'),'utf8').trim()
+if (!/^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/.test(version)) {
+  throw Error('VERSION dosyasında geçerli bir sürüm gerekli.')
+}
+export const release = 'RinPlay '+version
 export const portable = !!lstatSync(join(packageRoot, marker), {throwIfNoEntry: false})
 export const project = portable ? dirname(packageRoot) : packageRoot
 if (portable && (basename(packageRoot) !== 'RinPlay' ||
@@ -38,6 +42,11 @@ export function readDoc(name) {
 // Check the recorded command's shape, never its intent or authenticity.
 export function referencesCommand(message, version, step) {
   if (typeof message !== 'string' || !/^r[iİ]nplay(?=[\s,:])/iu.test(message.trimStart())) return false
-  const words = message.toUpperCase().split(/[^\p{L}\p{N}_-]+/u)
-  return words.includes(version.toUpperCase()) && (!step || words.includes(step))
+  if (message.includes('?')) return false
+  const words = message.normalize('NFC').toLocaleLowerCase('tr').split(/[^\p{L}\p{N}_-]+/u)
+  if (!words.includes(version) || words.some(w=>/^v\d+$/.test(w) && w!==version)) return false
+  if (!step) return words.some(w=>/^prototip(i|e|le)?$/.test(w)) &&
+    words.some(w=>['başlat','başlayalım','geç','geçelim','onay','onaylıyorum'].includes(w))
+  return words.includes(step.toLowerCase()) &&
+    words.some(w=>['uygula','uygulayın','uygulayalım'].includes(w))
 }

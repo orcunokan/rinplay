@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
 import { portable, project, packageRoot, localFile } from './yollar.mjs'
+import { verifiedChanges } from './sonuc.mjs'
 import { checkPlan } from './plan.mjs'
 import { hash, need, gamePath, digest, workspace, get, put, folder } from './alan.mjs'
 
@@ -94,20 +95,19 @@ function verifyInputs(ctx,changes) {
 function test(command,cwd,dir,phase) {
   const temp = folder(dir,'gecici/'+phase)
   const [program,...args] = command
+  const start = performance.now()
   const result = spawnSync(program === 'node' ? process.execPath : program,args,{
     cwd,windowsHide:true,shell:false,timeout:120000,maxBuffer:1024*1024,
     env:{...process.env,TMP:temp,TEMP:temp,TMPDIR:temp,RINPLAY_PHASE:phase},
     stdio:['ignore','pipe','pipe']
   })
+  const durationMs = Math.round((performance.now()-start)*100)/100
   const passed = !result.error && !result.signal && result.status === 0
-  put(dir,'TEST-'+phase+'.json',{phase,passed,exit:result.status,date:new Date().toISOString()})
+  put(dir,'TEST-'+phase+'.json',{phase,passed,durationMs,exit:result.status,date:new Date().toISOString()})
   need(passed,phase+' testi geçmedi. Çıkış '+(result.status ?? 'alınamadı'))
 }
 function logData(dir) {
-  const data = get(dir,'ISLEM.json')
-  need(data?.project === hash(project) && Array.isArray(data.changes) &&
-    data.seal === hash(JSON.stringify([data.project,data.changes])),'İşlem kaydı doğrulanamadı.')
-  return data.changes
+  return verifiedChanges(get(dir,'ISLEM.json'))
 }
 function verifyChanges(changes,field) {
   for (const row of changes) need(digest(project,gamePath(row.file)) === row[field],'Hedef beklenenden farklı.')
