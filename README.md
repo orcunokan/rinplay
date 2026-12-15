@@ -9,8 +9,20 @@ RinPlay, **Codex veya Claude Code** ile çalışan, özellikle mobil oyun ekiple
 | Nereden başlıyorsun? | İlk mesajın | Ne elde edersin? |
 | --- | --- | --- |
 | Yeni bir fikir | `RinPlay oyun yapalım` | Fikrinden yola çıkan pazar ve oyuncu araştırması, temel oyun döngüsü, başarı ölçütleri ve onayına sunulan bir prototip planı. |
-| Geliştirilen veya yayındaki bir oyun | `RinPlay oyunu analiz edelim` | Çalışan davranışların, risklerin ve kanıtların özeti. Her öneri için beklenen fayda, değişecek dosyalar, test ve geri dönüş planı. |
+| Geliştirilen veya yayındaki bir oyun | `RinPlay oyunu analiz edelim` | Çalışan yönler, kanıtlı eksikler, belirsizlikler ve öncelikli öneriler. İlk inceleme sohbette biter. |
 | Belirli bir sorun | `RinPlay yeniden denemeyi incele` | Düğmeden sunucu yanıtına kadar ilgili akışın incelemesi, ölçülebilen gecikmeler ve eksik kanıtlar. |
+
+## Kurmadan incele
+
+Kaynak depoda veya `studio/incele.mjs` içeren bir pakette RinPlay klasörünü aç. Node.js ile örnek yol yerine kendi oyun klasörünü ver. Bu özellik yayımlanan 0.1.0 paketinde yok.
+
+```sh
+node studio/kontrol.mjs --hedef "../Oyun" --incele
+```
+
+Terminalde teknoloji işaretlerini, proje kurallarının ve testlerin konumlarını, yol haritasındaki açık kutucukların satırlarını ve doğrulanacak noktaları görürsün. Komut dosya yazmaz, betik veya test çalıştırmaz. [Kapsam ve sınırlar](studio/MEVCUT.md)
+
+Daha ayrıntılı değerlendirme için RinPlay kaynak klasöründe Codex veya Claude Code’a **RinPlay ../Oyun projesini kurmadan incele. Ne çalışıyor, neler eksik, ilk neyi önerirsin?** yaz. Ajan ilgili belgeleri, oyuncu akışını, kodu ve testleri karşılaştırıp sohbette yanıtlar. Oyun klasörüne hiçbir şey kopyalaman gerekmez.
 
 ## Kurulum
 
@@ -36,6 +48,7 @@ Bunları sohbete yaz. İlk sözcük **RinPlay** olmalı. Sorulan bir soruya yan�
 | `RinPlay brif` · `RinPlay rapor` | Hazır brifi veya inceleme bulgularını gösterir. |
 | `RinPlay brif v1 onay, prototipi başlat` | Yalnız sunulan brifin ilk oynanabilir prototipini onaylar. |
 | `RinPlay incele` · `RinPlay menüyü incele` | Oyunun tamamını veya belirtilen konuyu ve doğrudan bağımlılıklarını inceler. |
+| `RinPlay uygulama planı hazırla` | Kurulu pakette inceleme bulgularından ayrı bir plan hazırlar. Kod değiştirmez. |
 | `RinPlay v1 R01 uygula` | Sunulan planın yalnız seçili adımı için uygulama izni verir. |
 | `RinPlay karşılaştır v1 R01` | Önce/sonra ölçümlerini, testleri ve geri alma durumunu gösterir. Yeni test çalıştırmaz. |
 | `RinPlay v1 R01 geri al` | Mevcut farkı ve yedeği kontrol ederek ilgili adımı geri almayı ister. |
@@ -46,7 +59,7 @@ Bunları sohbete yaz. İlk sözcük **RinPlay** olmalı. Sorulan bir soruya yan�
 
 ## Oyun nasıl korunur?
 
-- **İnceleme sırasında** ajan önce mevcut kodu, testleri, tasarım kaynaklarını ve bulunabilen marka belgelerini inceler. Belirsizliği çözemediğinde sorar. Karar ve planlar `RinPlay/docs/`, adaylar ve yedekler `RinPlay/.alan/` içinde kalır.
+- **İnceleme sırasında** ajan önce mevcut kodu, testleri, tasarım kaynaklarını ve bulunabilen marka belgelerini inceler. Belirsizliği çözemediğinde sorar. İlk inceleme kayıt oluşturmaz. Ayrı bir plan istendiğinde kurulu pakette karar ve planlar `RinPlay/docs/`, adaylar ve yedekler `RinPlay/.alan/` içinde kalır.
 - **Onaydan sonra** seçilen dosyaların ve bağımlılıkların değişip değişmediğini kontrol eder. Aday ayrı kopyada sınanır. Test geçerse mevcut dosyalar yedeklenir, yalnız seçilen fark aktarılır ve test oyun dizininde tekrarlanır.
 - **Hata olursa** önceki içerikleri geri yüklemeyi dener. Başkasının yaptığı değişiklikle karşılaşırsa ilgili dosyayı ezmeden durur. Dosya kaldırma, canlı sistem, paylaşım ve yayın ayrı izin gerektirir.
 
@@ -100,8 +113,20 @@ RinPlay is an open-source toolkit for **Codex and Claude Code**, designed especi
 | Starting point | First message | What you get |
 | --- | --- | --- |
 | New idea | `RinPlay oyun yapalım` | Audience and market research, a core loop, success criteria and a prototype plan for approval. |
-| Work in progress or a live game | `RinPlay oyunu analiz edelim` | A review of current behavior and risks, with evidence, expected benefits, affected files, tests and rollback options. |
+| Work in progress or a live game | `RinPlay oyunu analiz edelim` | A chat summary of working behavior, evidence of gaps, unknowns and prioritized suggestions. |
 | Specific problem | `RinPlay yeniden denemeyi incele` | A focused review of the retry flow from button press to server response, including measurable delays and gaps in evidence. |
+
+### Review without installation
+
+From the source checkout or a package containing `studio/incele.mjs`, run the following with Node.js. Replace the sample path with the game directory. This feature is unavailable in the 0.1.0 download.
+
+```sh
+node studio/kontrol.mjs --hedef "../Game" --incele
+```
+
+The terminal report lists technology signals, locations of project rules and tests, open Markdown task references and questions to verify. It writes no files and runs no project scripts or tests. [Scope and limits](studio/MEVCUT.md)
+
+For a deeper review, open the RinPlay source folder in Codex or Claude Code and ask **RinPlay ../Game projesini kurmadan incele.** The agent compares documentation, player flows, code and tests in chat. No files need to be copied into the game.
 
 ### Setup
 
@@ -127,6 +152,7 @@ The workflow and supporting guides are in Turkish. Start each new command with *
 | `RinPlay brif` · `RinPlay rapor` | Show the brief or findings. |
 | `RinPlay brif v1 onay, prototipi başlat` | Approve the first playable prototype for that brief. |
 | `RinPlay incele` · `RinPlay menüyü incele` | Review the game or focus on the menu and its direct dependencies. |
+| `RinPlay uygulama planı hazırla` | Request a separate implementation plan in the installed package without changing code. |
 | `RinPlay v1 R01 uygula` | Approve only the selected step of the presented plan. |
 | `RinPlay karşılaştır v1 R01` | Show recorded measurements, test outcomes and rollback status without running tests. |
 | `RinPlay v1 R01 geri al` | Request a rollback after checking current files and backups. |
@@ -137,7 +163,7 @@ Use the plan version (`v1`) and step ID (`R01`) from your own report. The toolki
 
 ### How changes reach the game
 
-- **Review** starts with existing code, tests, design assets and available brand guidelines. The agent asks about unresolved decisions. Plans stay in `RinPlay/docs/` and candidates and backups in `RinPlay/.alan/`.
+- **Review** starts with existing code, tests, design assets and available brand guidelines. The agent asks about unresolved decisions. The initial review creates no records. For a separately requested plan, the installed package stores plans in `RinPlay/docs/` and candidates and backups in `RinPlay/.alan/`.
 - **After approval**, RinPlay checks relevant files and dependencies, tests an isolated copy, backs up existing targets, transfers only approved differences and repeats the test in the game directory.
 - **On failure**, it attempts to restore previous contents. It stops on conflicting edits and preserves those files. Removal, live operations, external sharing and publishing require separate permission.
 

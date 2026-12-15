@@ -9,7 +9,8 @@
 ## RinPlay projede neyi değiştirir?
 
 - Taşınabilir paket oyun kökündeki `RinPlay/` klasöründe çalışır. Kısa komutları bağlarsan oyun kökünde eksik olan `.agents/skills/rinplay/SKILL.md` ve `.claude/skills/rinplay/SKILL.md` dosyaları da oluşturulur.
-- Mevcut oyun incelemesi kaynak dosyalarını okur. Planlar ve raporlar `RinPlay/docs/` içinde, aday kopyalar ve yedekler `RinPlay/.alan/` içinde tutulur. Oyun kaynakları bu kopyalarda da bulunabilir.
+- Kurulumsuz ön inceleme yalnız belirtilen hedefi tarar. Proje komutu çalıştırmaz, kayıt açmaz. Çıktı göreli dosya adları içerebilir. Paylaşmadan önce kontrol et.
+- İlk incelemede ajan ilgili kaynakları okur ve yalnız sohbette rapor verir. Ayrı bir plan istenirse kurulu pakette planlar ve raporlar `RinPlay/docs/` içinde, aday kopyalar ve yedekler `RinPlay/.alan/` içinde tutulur. Oyun kaynakları bu kopyalarda da bulunabilir.
 - Paket içindeki `.gitignore` hem `docs/` hem `.alan/` klasörünü dışlar. Gizli dosyalar dahil tüm paketi kopyala. Git'in zaten izlediği dosyaları ve göndereceğin farkı ayrıca kontrol et. Kayıtları herkese açık paylaşımlardan, eşitlemeden ve oyun derlemesinden çıkar. Başka bir projeye temiz paketi taşı.
 - Aktarım öncesi [plandaki](studio/PLAN.md) dosyaları, gerçek farkı ve test komutunu incele. Yalnız seçtiğin adımı onayla. Dosya kaldırma, yayın ve dış paylaşım ayrı izin gerektirir.
 

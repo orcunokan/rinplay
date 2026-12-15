@@ -2,6 +2,8 @@
 
 [MEVCUT.md](MEVCUT.md) inceleme yöntemidir. Bu dosya sonuçların nasıl sunulacağını ve hangi adımın işleme alınabileceğini tanımlar. Kullanıcıya JSON hazırlatma. Denetim aracı projeyi anlamaz, öneri üretmez ve izin vermez.
 
+Bu rehberi kullanıcı uygulama planı istediğinde kullan. İlk incelemeyi [MEVCUT.md §4](MEVCUT.md) ile sohbette tamamla. Kurulumsuz hedef için kayıt açma.
+
 ## 1. Karşılaştırmayı teslim et
 
 Oyun dosyalarını değiştirmeden çalış. Yazmaya uygun, doğrulanmış paket içinde yeni bir `docs/plan/v1/` klasörü kullan. Her yeni sunumda sayıyı artır. Eski klasörleri ve kullanıcı dosyalarını değiştirme. Rapor dışında paket içi kayıt bile istenmiyorsa veya güvenli yer yoksa aynı raporu sohbette sun. Kaydedilmemiş sürümle uygulamaya geçme.

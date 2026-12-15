@@ -4,6 +4,12 @@
 
 RinPlay, bir oyun fikrini sınanabilir bir prototipe dönüştürmene ve çalışan bir oyunda neyi iyileştireceğine karar vermene yardım eder. Codex veya Claude Code ile çalışır. Oyun kendi motorunda çalışmaya devam eder. RinPlay'i oyuncuya gönderilen sürüme dahil etme.
 
+## Mevcut bir oyunu kurmadan incele
+
+RinPlay klasöründeki sohbette **RinPlay ../Oyun projesini kurmadan incele** yaz. Örnek yolu kendi oyun klasörünle değiştir. Ajan mevcut işleyişi, kanıtlı eksikleri ve belirsizlikleri ayırır. Oyunda veya pakette kayıt açmadan en yararlı ilk adımı önerir.
+
+Yalnızca dosya ve teknoloji işaretlerini görmek için RinPlay klasöründe `node studio/kontrol.mjs --hedef "../Oyun" --incele` çalıştır. [Ön incelemenin kapsamı](studio/MEVCUT.md)
+
 ## İlk dakikan
 
 1. Temiz paketteki **RinPlay** klasörünü oyunun ana klasörüne koy. Aynı adlı klasör varsa birleştirme.
@@ -15,6 +21,7 @@ RinPlay, bir oyun fikrini sınanabilir bir prototipe dönüştürmene ve çalı�
 | Nereden başlayacağını görmek | `RinPlay` |
 | Yeni bir oyun düşünmek | `RinPlay başla` |
 | Çalışan oyunu değerlendirmek | `RinPlay incele` |
+| Kurulu pakette ayrıca plan istemek | `RinPlay uygulama planı hazırla` |
 | Tek bir konuya odaklanmak | `RinPlay menüyü incele` |
 | Bir adımın [önce/sonra raporunu](studio/RAPOR.md) almak | `RinPlay karşılaştır v1 R01` |
 | Son kararı öğrenmek | `RinPlay durum` |

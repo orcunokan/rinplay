@@ -5,8 +5,8 @@ Komutlar RinPlay dizininden çalışır. Kullanıcının sohbet komutları RinPl
 ## 1. İşe göre oku
 
 - Durum sorusunda yalnızca `docs/STATE.md`, ilgili karar ve gerekirse `node studio/kontrol.mjs --suzgec durum` yeterlidir. Arşiv, yedek, tüm yorumlar veya bütün talimatları tekrar okuma. İlk hedef belirsizse `--kisa` ilk geliştirme izinde veya 500 öğede durur. `--envanter` ilk kapsamlı inceleme veya gerçekten değişen proje yapısı içindir.
-- Bir görevde önce ilgili simgeleri, çağıranları ve testleri bul. Metni satır aralığıyla oku. Seçim nedenini, bağımlılıkları ve kontrol sonucunu STATE içinde kısaca kaydet. Kanıtı kopyalamak yerine kimliğine bağla. Uzun test çıktılarını yalnız hatanın ilgili bölümüne indir.
-- İlk inceleme sonrasında örneğin `node studio/odak.mjs kaydet menu ui/menu.ts tests/menu.mjs` çalıştır. Bir sonraki turda `node studio/odak.mjs fark menu` yalnız bu yolların üst verisini kontrol eder. İlk 20 farkı gösterir. Değişenleri ve etkilenen bağımlılıkları incele, ardından listenin tamamını yeniden kaydet. Dosya listesini değişiklikleri incelemeden yenileme. Konuları küçük tut.
+- Bir görevde önce ilgili simgeleri, çağıranları ve testleri bul. Metni satır aralığıyla oku. Seçim nedenini, bağımlılıkları ve kontrol sonucunu yalnız kayıtlı çalışmada STATE içine yaz. Kanıtı kopyalamak yerine kimliğine bağla. Uzun test çıktılarını yalnız hatanın ilgili bölümüne indir.
+- Yalnız kayıtlı plan çalışmasında örneğin `node studio/odak.mjs kaydet menu ui/menu.ts tests/menu.mjs` çalıştır. Bir sonraki turda `node studio/odak.mjs fark menu` yalnız bu yolların üst verisini kontrol eder. İlk 20 farkı gösterir. Değişenleri ve etkilenen bağımlılıkları incele, ardından listenin tamamını yeniden kaydet. Dosya listesini değişiklikleri incelemeden yenileme. Konuları küçük tut.
 - Bu dizin bir hız ipucudur. Liste dışı yeni dosyaları bulamaz. Yeni görev, sürüm, dal, bağımlılık, sıra dışı test sonucu veya eksik kapsamda hedefli aramayı yenile. Zaman damgasından içerik eşitliği, test başarısı veya yetki çıkarma. Onay ve aktarım için seçilen girdiler yeniden özetlenir.
 
 ## 2. Uygulama sınırı

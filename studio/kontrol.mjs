@@ -41,6 +41,13 @@ async function main() {
     const { run } = await import('./suzgec.mjs')
     return run(process.argv.slice(3),brandReview)
   }
+  if (process.argv[2] === '--hedef') {
+    const [target, action, ...rest] = process.argv.slice(3)
+    need(target?.trim() && !target.startsWith('-') && action === '--incele' && !rest.length,
+      'Kullanım • node studio/kontrol.mjs --hedef "../Oyun" --incele')
+    const { review } = await import('./incele.mjs')
+    return review(target)
+  }
   const [flag, version, step, ...extra] = process.argv.slice(2)
   if (flag === '--plan' && !extra.length) return checkPlan(version, step, brandReview)
   need(version === undefined && [undefined,'--envanter','--kisa','--repo','--marka'].includes(flag), 'Geçersiz seçenek veya parametre.')

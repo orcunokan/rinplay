@@ -1,6 +1,14 @@
 RinPlay
 Mobil oyun ekipleri için yapay zekâ destekli geliştirme ve inceleme sistemi
 
+KURMADAN İNCELEME
+
+Oyuna dosya eklemeden ön inceleme için RinPlay klasöründe çalıştır. Örnek yol yerine oyun klasörünü ver.
+
+   node studio/kontrol.mjs --hedef "../Oyun" --incele
+
+Kod, test ve oyuncu akışının birlikte değerlendirilmesi için RinPlay/AGENTS.md dosyasını sohbete ekle ve “RinPlay ../Oyun projesini kurmadan incele” yaz. Sonuç sohbette kalır.
+
 İLK KURULUM
 
 1. ZIP’i ayrı bir yerde aç. Yalnızca içindeki temiz RinPlay klasörünü oyun projenin ana dizinine koy. Hedefte zaten RinPlay varsa dur. Eski kurulumun üzerine kopyalama. Başka oyunun çalışma kayıtlarını taşıma.

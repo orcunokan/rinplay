@@ -2,19 +2,31 @@
 
 Geliştirilen, tamamlanmış veya yayında olan bir oyunda önce nasıl çalıştığını kanıtlarla göster. Oyuncunun ve ekibin neyi kaybedebileceğini belirle. Bir değişikliğin yararını, maliyetini ve geri dönüş yolunu açıklayamıyorsan o değişikliği uygulama. Sağlıklı bir sonuç, çalışan çözümü olduğu gibi korumak da olabilir.
 
-Bu rehberde `docs/` ve `studio/` yolları RinPlay paketinin içindedir. Oyunun kendi belgeleri kendi yerlerinde kalır. Rapor, plan sürümü, onay ve kontroller için [PLAN.md](PLAN.md) geçerlidir. [MASTER-PROMPT.txt](../MASTER-PROMPT.txt) içindeki kalite ölçütlerini oyunun aşamasına göre kullan. Mevcut oyunu sıfırlama, yeniden fikir isteme veya yeni oyun prototip onayını mevcut oyundaki değişikliklere taşıma.
+Bu rehberde `docs/` ve `studio/` yolları RinPlay paketinin içindedir. Oyunun kendi belgeleri kendi yerlerinde kalır. İlk inceleme §4’te sohbet özetiyle biter. Kullanıcı ayrıca uygulama planı isterse [PLAN.md](PLAN.md) geçerlidir. [MASTER-PROMPT.txt](../MASTER-PROMPT.txt) içindeki kalite ölçütlerini oyunun aşamasına göre kullan. Mevcut oyunu sıfırlama, yeniden fikir isteme veya yeni oyun prototip onayını mevcut oyundaki değişikliklere taşıma.
 
 ## 1. Önce çalışmayı koru
 
-- “RinPlay oyunu analiz edelim.” talebi inceleme ve öneri içindir. Önce yalnızca oku. Sonuçları paket içindeki ayrılmış kayıtlarda tut. Salt okunur oturumda raporu sohbette sun. Oyunun talimatlarını, belgelerini, becerilerini, kodunu, ayarlarını, Git durumunu veya dosya düzenini değiştirme.
+- “RinPlay oyunu analiz edelim.” talebi inceleme ve öneri içindir. Önce yalnızca oku. Sonuçları yalnız sohbette sun. RinPlay içinde de kayıt açma. Oyunun talimatlarını, belgelerini, becerilerini, kodunu, ayarlarını, Git durumunu veya dosya düzenini değiştirme.
 - Oyun kökünü, geçerli dizin talimatlarını, varsa Git kökünü, sürümü ve kaydedilmemiş değişiklikleri kontrol et. İç içe projeler, birden çok oyun veya farklı hedefler varsa önce bağımlılıkları ve derleme tanımlarını incele. Tek bir hedef doğrulanamıyorsa hedefe bağlı işi beklet. Bağlantılar üzerinden proje dışına çıkma.
 - Oyunun çalıştırma, içe aktarma, test, derleme ve kurulum adımlarının yan etkilerini incele. İlk analizde proje betiği, motor, paket yöneticisi, veri geçişi veya canlı servis çağrısı çalıştırma. Mevcut güvenli test sonuçlarından yararlan. Eksik ölçüm için kapsamı, yazacağı yerleri ve ortamı belli bir doğrulama adımı öner.
 - Paket klasörünün geniş dosya eşleştirme kurallarıyla oyunun derlemesine, varlık içe aktarımına, eşitlemeye, otomatik dağıtıma veya yayımlanan dosyalara dahil olup olmadığını kontrol et. Risk varsa kayıt oluşturmadan önce bunu bildir ve güvenli bir konum öner. Kendiliğinden dışlama kuralı ekleme.
 - Anahtarları, özel yapılandırma değerlerini ve ham oyuncu verisini açma veya aktarma. Kaynak kodunu, görselleri ve özel proje bilgilerini dış servise gönderme. Araştırmada yalnızca açık veya kullanımı yetkilendirilmiş verileri kullan.
 
+### Kurmadan inceleme
+
+Oyunun açıkça seçilmiş kökünü doğrula. Genel incelemede RinPlay klasöründen çalıştır.
+
+```sh
+node studio/kontrol.mjs --hedef "../Oyun" --incele
+```
+
+Göreli yol komutu çalıştırdığın klasörden başlar. Araç en fazla 60.000 öğeyi, 32 klasör derinliğine kadar tarar. Her grupta en çok 24 aday toplar ve ilk üç örneği gösterir. Gizli klasörleri, tanınan hassas ve üretilmiş yolları, bağlantıları, RinPlay klasörünü ve tanınan alt projeleri atlar. Sadece kökteki `pubspec.yaml`, `package.json` ve tanınan yol haritalarının 128 KiB’ı aşmayan normal dosyalarını içerik için okur. Açık Markdown kutucuklarını satır numarasıyla bildirir. Diğer bulgular adlara dayanır. Özel görev metinlerini, betikleri ve tam yolları rapora kopyalama.
+
+Çıkış kodu `0` geliştirme izi, `2` boş veya belirsiz hedef, `1` geçersiz çağrı veya erişim sorunu bildirir. Alt projeler varsa bulguları birleştirme. Önce hangi bileşenin oyuna ait olduğunu doğrula. Node yoksa yalnız gerekli dosyaları elle incele. Kurulumsuz çalışırken diğer paket kayıtlarına, uygulama ve aktarım komutlarına başvurma.
+
 ## 2. Mevcut davranışı açıkla
 
-1. Önce varsa paketin `docs/STATE.md` ve `docs/DERSLER.md` kayıtlarını oku. Proje talimatları, karar notları, sürüm geçmişi, mağaza kimlikleri, bağımlılık kilitleri, sahne ve uygulama girişleriyle karşılaştır. Çalışma kopyası, test sürümü ve mağazada dağıtılan sürüm arasındaki ilişkiyi doğrula. Yayın durumunu yalnızca sürüm numarasından çıkarma. Envanter yalnız dosya adı adaylarını gösterir. `limits` ve `skipped` alanlarını incele. Bir grupta en çok 24 aday gösterilir. Eksik sonuçları güvenli, hedefli okumayla tamamla.
+1. Bu oyuna kurulu paketle çalışırken varsa `docs/STATE.md` ve `docs/DERSLER.md` kayıtlarını oku. Proje talimatları, karar notları, sürüm geçmişi, mağaza kimlikleri, bağımlılık kilitleri, sahne ve uygulama girişleriyle karşılaştır. Çalışma kopyası, test sürümü ve mağazada dağıtılan sürüm arasındaki ilişkiyi doğrula. Yayın durumunu yalnızca sürüm numarasından çıkarma. Envanter yalnız dosya adı adaylarını gösterir. `limits` ve `skipped` alanlarını incele. Bir grupta en çok 24 aday gösterilir. Eksik sonuçları güvenli, hedefli okumayla tamamla.
 2. Oyunun vaadini, hedef oyuncuyu, sahibinin önemsediği anı, üretim kısıtlarını ve korunacak davranışları kaynaklarıyla açıkla. Bir ana akışı açılıştan ilk anlamlı eyleme, sonuca ve yeniden denemeye kadar izle. Bir de hata veya kesinti sonrasındaki dönüşü izle.
 3. Her kritik adımda girdinin hangi ekran veya sahneden geçtiğini, kuralın nerede çalıştığını, durumu kimin değiştirdiğini, nereye kaydedildiğini ve oyuncuya nasıl geri bildirildiğini göster. Varsa ağ sözleşmesi, sunucu, depolama, eski istemci ve test bağlantılarını ekle. Değişiklik önerilecek yerde çağıranları, istisnaları ve mevcut çözümün nedenini araştır.
 4. Her iddiayı tekrar bulunabilir kanıta bağla. Dosya ve sembol, sahne ve düğüm, tarihli karar, sürüme ait test sonucu veya kaynak bağlantısı kullan. Kodda görülen yol, cihazda gözlenen sonuç, oyuncu beyanı ve denenecek fikir ayrı kalsın. Çelişen belge ve kodu birlikte göster. İncelenemeyene “doğrulanamadı”, çalıştırılmayana “denenmedi” yaz.
@@ -41,11 +53,22 @@ Genel incelemede aşağıdaki alanların tümünü değerlendir. Dar kapsamlı i
 
 Önce tasarım kararlarını, varlık kataloglarını, sahne referanslarını, tema kaynaklarını, onay geçmişini ve varsa kimlik kılavuzunu bul. Gerçekte hangi dosyanın nerede kullanıldığını izle. Oyun logosunu stüdyo logosundan ayır. Asıl görseli, ilgili kılavuz sayfalarını ve erişilebilir ekranları açıp incele.
 
-Sahibinin belirli sürüme ait açık son onayını ve kılavuz durumunu doğrulayabiliyorsan tekrar belge isteme. Dosya adı, güncellik veya yayında kullanım tek başına son onayı kanıtlamaz. Yalnızca teyit eksikse bulduğun sürümü gösterip teyit iste. Sonuçları [VERI.md](VERI.md) uyarınca `docs/MARKA.json` içinde sürümle ilişkilendir. Belirsizlik sürerken renk önerisi, renkli taslak ve efekt üretme. Akışı, bilgi sırasını ve renkten bağımsız ipuçlarını incelemeye devam et.
+Sahibinin belirli sürüme ait açık son onayını ve kılavuz durumunu doğrulayabiliyorsan tekrar belge isteme. Dosya adı, güncellik veya yayında kullanım tek başına son onayı kanıtlamaz. Yalnızca teyit eksikse bulduğun sürümü gösterip teyit iste. İncelemede kanıtı sohbette belirt. Sürümle ilişkili `docs/MARKA.json` kaydı yalnız ayrı planlama aşamasında [VERI.md](VERI.md) uyarınca hazırlanır. Belirsizlik sürerken renk önerisi, renkli taslak ve efekt üretme. Akışı, bilgi sırasını ve renkten bağımsız ipuçlarını incelemeye devam et.
 
 Görsel çalışmadan önce sahibinin tasarım niyetini doğrula. [UYGULAMA.md](UYGULAMA.md) §2 uyarınca güncel örnekleri ve oyuncu tepkilerini araştır. Uygun onaydan sonra mevcut ekranla öneriyi aynı görevde karşılaştır. Başarı, yanlış dokunma, rahatlık ve rahatsızlığı ayrı ölç. Daha uzun oturumun tek başına oyuncuya yarar sağladığını ileri sürme.
 
-## 4. Raporu ve aşamalı planı sun
+## 4. İncelemeyi sohbette tamamla
+
+Ön inceleme çıktısı yalnız başlangıçtır. Geçerli proje talimatlarını, ürün kapsamını, mimari kararları ve açık işlerin güncel kod ve testlerle ilişkisini incele. Mevcut bir çözümü veya yol haritasındaki işi yeniden önerme. Bekleyen iş için hangi kanıtın hâlâ gerektiğini göster. Belgede işaretlenmiş bir maddeyi tek başına tamamlanmış sayma.
+
+1. **Bugün nasıl çalışıyor?** Oyuncunun amacını, temel akışı ve korunacak çalışan davranışı kısaca anlat.
+2. **Ne eksik?** Doğrulanmış farkları ve doğrulanamayan noktaları ayır. Her biri için göreli dosya ve sembol veya satır, oyuncuya etkisi ve varsa karşı kanıt ver. Test dosyası bulmak testin geçtiğini göstermez.
+3. **Neler yapılabilir?** En fazla üç öncelikli öneri sun. Her biri için beklenen faydayı, riski ve sonucu nasıl sınayacağını yaz. Önce veri kaybı ve oyunu durduran sorunları değerlendir. Yeterli kanıt yoksa ilk öneri doğrulama olsun.
+4. **İlk adım** olarak tek bir öneriyle bitir. Değişiklik gerekmiyorsa gerekçesini ver. Uygulama onayı isteme, plan numarası verme, kayıt oluşturma.
+
+### Uygulama planı ayrıca istenirse
+
+Kurulumsuz değerlendirmeden onay veya aktarım üretme. Oyuna kurulu doğrulanmış pakette ayrı plan talebiyle aşağıdaki adımlara geç.
 
 - Önce neyin iyi çalıştığını ve neyi koruyacağını göster. Ardından en önemli farkı, oyuncuya etkisini, karşı kanıtı ve belirsizliği açıkla. Ayrıntıyı [PLAN.md](PLAN.md) düzeninde sun. Bir sorunun doğrulanması için deney gerekiyorsa ilk adım o deney olsun.
 - Veri kaybı, erişim, adaletsiz ödeme ve oyunu durduran hataları görünür tut. Etki, kanıt gücü, etkilenen sürümler, maliyet, bağımlılık ve geri alınabilirliği birlikte değerlendir. Bilinmeyen etki için oran veya süre uydurma. En küçük yararlı adımı mevcut çözümü koruma seçeneğiyle karşılaştır.

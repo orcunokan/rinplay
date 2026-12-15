@@ -4,6 +4,10 @@ RinPlay'in kullanıcılara ve katkı verenlere yansıyan değişikliklerini bura
 
 ## Yayımlanmamış
 
+### Eklendi
+
+- Kurulumsuz ön inceleme ile teknoloji, proje kuralları, açık görevler ve test izleri görünür. İlk değerlendirme kayıt açmadan sohbette tamamlanır. [İnceleme rehberi](studio/MEVCUT.md)
+
 ## [0.1.0](https://github.com/orcunokan/rinplay/releases/tag/v0.1.0) · 2026-12-15
 
 ### Eklendi
