@@ -239,3 +239,12 @@ test('rules links and skipped filenames do not leak in JSON',t=>{
   assert.doesNotMatch(JSON.stringify(report),/\.claude|hidden.dart/)
   run([...args,'--suzgec'],1)
 })
+
+test('scale suffixes on iOS images do not hide other sensitive names',t=>{
+  const {add,run,name}=fixture(t)
+  add('project.godot')
+  for (const file of ['Icon-60@2x.png','Icon@3x~ipad.png','Icon@1x.jpg',
+    'secret@2x.png','person@example.com@2x.png','Icon@2x.db','Icon@2x.png/a.gd']) add(file)
+  const report=JSON.parse(run(['--hedef',name,'--incele','--json']))
+  assert.equal(report.skipped.sensitive,4)
+})
