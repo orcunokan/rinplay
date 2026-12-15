@@ -3,25 +3,32 @@ import { lstatSync, readFileSync, realpathSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { localFile, packageRoot, portable } from './yollar.mjs'
-import { reviewInventory } from './envanter.mjs'
+import { reviewInventory, reviewSource } from './envanter.mjs'
 
-const persistence = /(?:^|[./_-])(?:saved?|storage|persistence|resume|checkpoint|progress|autosave)(?:[./_-]|$)/i
-function persistenceSource(path) {
-  return persistence.test(path) &&
-    /\.(?:dart|[cm]?[jt]sx?|gd|cs|cpp|c|lua|swift|kt|java|py|go|rs|php|rb)$/i.test(path) &&
-    !/(?:^|\/)(?:docs?|adr|__tests__|tests?|specs?|e2e|androidTest)\/|[._-](?:tests?|spec|g|freezed|generated|d)\.|Tests?\.[^.]+$/i.test(path)
+const persistence = /(?:^|[./_-])(?:saves?|saved|backups?|restore|storage|persistence|resume|checkpoint|progress|autosave)(?:[./_-]|$)/i
+function persistenceRank(path) {
+  if (/\.(?:g|freezed|generated|d|designer)\./i.test(path)) return 3
+  if (!reviewSource.test(path) || /(?:^|\/)(?:docs?|adr)\//i.test(path)) return 2
+  if (/(?:^|\/)(?:__tests__|tests?|specs?|e2e|androidTest)\/|[._-](?:tests?|spec)\.|Tests?\.[^.]+$/i.test(path)) return 1
+  return 0
+}
+
+const persistenceGroups = ['implementation','test','document','generated']
+function persistenceKind(path) {
+  const words = path.replace(/([a-z])([A-Z])/g,'$1_$2')
+  return persistence.test(path) || persistence.test(words) ? persistenceGroups[persistenceRank(path)] : null
 }
 
 // Keep these samples independent of the general inventory's first 24 documents.
 const groups = {
+  source: reviewSource,
   rules: /^(?:AGENTS|CLAUDE|CONTRIBUTING)\.md$/i,
   product: /^(?:docs?\/)?(?:PRODUCT[_-](?:SPEC|BRIEF)|GDD|DESIGN|README)\.md$/i,
   decisions: /^(?:docs?\/)?(?:ARCHITECTURE\.md|(?:adr|decisions)\/[^/]+\.md)$/i,
   roadmap: /^(?:docs?\/)?(?:ROADMAP|TODO|BACKLOG|YOL[-_]HAR[Iİ]TASI)\.md$/i,
   locks: /^(?:pubspec\.lock|package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|Packages\/packages-lock\.json)$/i,
   entry: /(?:^|\/)(?:main\.(?:dart|[jt]sx?|gd|cpp)|index\.html|App\.[jt]sx?|AppDelegate\.swift|MainActivity\.kt|[^/]+\.(?:tscn|unity))$/i,
-  persistence,
-  persistenceSource: {test:persistenceSource},
+  persistence: {classify:persistenceKind},
   performance: /(?:^|[./_-])(?:benchmark[s]?|perf|performance|profiling|jank|fps)(?:[./_-]|$)/i,
   roots: /(?:^|\/)(?:pubspec\.yaml|package\.json|project\.godot|[^/]+\.uproject|ProjectSettings\/ProjectVersion\.txt)$/i
 }
@@ -80,10 +87,9 @@ function technologies(root, evidence, limits) {
 }
 
 function isOpenItem(line) {
-  const item = line.trim()
-  if (/^[-*+]\s+\[ \]\s+\S/.test(item)) return true
-  const label = item.replace(/^[-*+]\s+/,'')
-  return /^(?:open:|\*\*open:\*\*|\*\*open\*\*:)\s+\S/i.test(label)
+  const item = line.trim().replace(/^(?:[-*+]|\d+[.)])\s+/,'')
+  if (/^(?:\[ \]|☐)\s+\S/.test(item)) return true
+  return /^(?:open:|todo:?|\*\*(?:open|todo):\*\*|\*\*(?:open|todo)\*\*:?)\s+\S/i.test(item)
 }
 
 function openItems(root, files, limits) {
@@ -101,27 +107,31 @@ function openItems(root, files, limits) {
   return refs
 }
 
-export function review(path) {
+export function review(path, json = false) {
   const root = target(path)
-  const {kind, evidence: e, limits, skipped, git} = reviewInventory(root, groups)
+  const {kind, evidence: e, limits, skipped, git, sensitiveExamples} = reviewInventory(root, groups)
+  const candidates = persistenceGroups.flatMap(key => e.persistence?.[key] ?? [])
+  const implementation = e.persistence?.implementation?.[0]
+  let tech = [], open = [], next = ''
+  const checks = []
   const output = ['RinPlay • Salt okunur ön inceleme',
     'Dosya yazılmadı. Proje komutları ve testler çalıştırılmadı.']
-  const show = (label, paths) => {
+  const show = (label, paths, count = 3) => {
     if (!paths?.length) return
-    output.push(label + ' • ' + paths.slice(0,3).join(', ') + (paths.length > 3 ? ' …' : ''))
+    output.push(label + ' • ' + paths.slice(0,count).join(', ') + (paths.length > count ? ' …' : ''))
   }
   const nested = e.roots?.some(f => f.includes('/') && !/^ProjectSettings\/ProjectVersion\.txt$/i.test(f))
   const ambiguous = nested || (e.subprojects && !e.roots)
   show('Atlanan alt projeler',e.subprojects)
   if (ambiguous) {
     show('Olası proje girişleri', e.roots)
-    output.push('Öneri • Önce ana oyun ile alt projeleri ayır. Tek bir oyun kökünü doğrula.')
+    next = 'Önce ana oyun ile alt projeleri ayır. Tek bir oyun kökünü doğrula.'
   } else if (kind !== 'existing') {
     output.push(kind === 'empty' ? 'Klasör boş.' : 'Proje türü doğrulanamadı.')
-    output.push('Öneri • Oyunun kök klasörünü doğrula.')
+    next = 'Oyunun kök klasörünü doğrula.'
   } else {
-    const tech = technologies(root,e,limits)
-    const open = openItems(root,e.roadmap || [],limits)
+    tech = technologies(root,e,limits)
+    open = openItems(root,e.roadmap || [],limits)
     output.push('', 'Bulunan izler', ...tech)
     if (!tech.length) show('Teknoloji doğrulanamadı, örnek dosyalar',e.manifests || e.source)
     if (git.local) output.push('Git işareti bulundu. Dal ve çalışma ağacı kontrol edilmedi.')
@@ -129,29 +139,41 @@ export function review(path) {
     show('Ürün ve tasarım',e.product)
     show('Mimari ve kararlar',e.decisions)
     show('Yol haritası',e.roadmap)
-    show('Açık görevler (' + open.length + ')',open)
+    show('Açık görevler (' + open.length + ')',open,24)
+    if (e.roadmap && !open.length) limits.push('Açık iş bulunamadı. Biçim tanınmamış olabilir.')
     show('Bağımlılık kilitleri',e.locks)
     show('Giriş ve sahne adayları',e.entry)
     show('Test adayları',e.tests)
-    show('Kayıt ve devam adayları',e.persistenceSource ?? e.persistence)
+    show('Kayıt ve devam adayları',candidates,8)
     show('Performans adayları',e.performance)
     output.push('', 'Doğrulanacak noktalar')
     if (!e.rules && !e.product && !e.decisions)
-      output.push('Ürün hedefi ve geliştirme kuralları bilinen belge adlarından doğrulanamadı.')
-    if (open.length) output.push('Görevlerin hâlâ açık olup olmadığını kod ve testlerle karşılaştır.')
-    if (!e.tests) output.push('Test dosyası örneği bulunamadı. Diğer test konumlarını ve son sonuçları doğrula.')
-    if (e.persistence) output.push('Kesinti sonrası ilerlemeyi ve aynı sonucun iki kez işlenmediğini doğrula.')
-    output.push(e.performance ? 'Ölçümlerin cihazını, sürümünü ve koşullarını karşılaştır.' :
+      checks.push('Ürün hedefi ve geliştirme kuralları bilinen belge adlarından doğrulanamadı.')
+    if (open.length) checks.push('Görevlerin hâlâ açık olup olmadığını kod ve testlerle karşılaştır.')
+    if (!e.tests) checks.push('Test dosyası örneği bulunamadı. Diğer test konumlarını ve son sonuçları doğrula.')
+    if (e.persistence) checks.push(
+      'Kesinti sonrası ilerlemeyi ve aynı sonucun iki kez işlenmediğini doğrula.',
+      'Aynı kaydı farklı girişlerden açınca ilerleme ve kalan haklar eşleşiyor mu?',
+      'Sonuç yazımı kesilirse yeniden açılışta tek sonuç ve tutarlı ilerleme kalıyor mu?')
+    checks.push(e.performance ? 'Ölçümlerin cihazını, sürümünü ve koşullarını karşılaştır.' :
       'Performans ölçümü dosya adlarından doğrulanamadı. Varsa cihaz raporunu incele.')
-    let next = 'İlk oyuncu eylemini, sonucu ve kesinti sonrası dönüşü izle.'
+    output.push(...checks)
+    next = 'İlk oyuncu eylemini, sonucu ve kesinti sonrası dönüşü izle.'
     if (open.length) next = open[0] + ' satırındaki işin hâlâ açık olup olmadığını doğrula.'
-    if (e.persistenceSource) next = e.persistenceSource[0] + ' üzerinden kayıttan yeniden açılışa giden yolu izle.'
+    if (implementation) next = implementation + ' üzerinden kayıttan yeniden açılışa giden yolu izle.'
     else if (e.persistence) next = 'Kayıt ve geri yükleme işlemlerinin kaynak kodundaki yerini doğrula.'
-    output.push('Öneri • ' + next)
   }
+  output.push('Öneri • ' + next)
   const omitted = Object.values(skipped).reduce((sum,n) => sum+n,0)
-  if (omitted) output.push('Atlanan öğe sayısı • ' + omitted)
+  const labels = {hidden:'gizli', sensitive:'hassas', generated:'üretilmiş', links:'bağlantı', unreadable:'okunamadı', other:'diğer'}
+  if (omitted) output.push('Atlanan öğeler (' + omitted + ') • ' +
+    Object.entries(skipped).map(([key,n])=>labels[key]+' '+n).join(', '))
+  show('Hassas öğe içeren klasör örnekleri',sensitiveExamples)
   if (limits.length) output.push('', 'İnceleme sınırları', ...limits)
-  console.log(output.join('\n'))
+  if (json) console.log(JSON.stringify({
+    schemaVersion:1, kind:ambiguous ? 'uncertain' : kind, technologies:tech, git, evidence:e,
+    openItems:open, persistence:candidates, recommendation:next, checks, skipped, sensitiveExamples, limits, testsRun:false
+  }))
+  else console.log(output.join('\n'))
   return kind === 'existing' && !ambiguous ? 0 : 2
 }

@@ -5,6 +5,10 @@ import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
 const sourceFiles = new Set(['AGENTS.md', 'CLAUDE.md', 'BASLA.txt', 'MASTER-PROMPT.txt', 'RINPLAY.md', 'BAGLA.cmd', 'studio', 'test', 'dist', 'tools', 'ornekler', 'VERSION', 'LICENSE'])
 const generated = /^(node_modules|vendor|build|dist|out|obj|bin|target|library|cache|temp|tmp|logs|pods|deriveddata|binaries|intermediate|saved|generated|venv|__pycache__|coverage)$/i
 const sensitive = /[\x00-\x1f@]|(?:^|[._ -])(?:env|secrets?|credentials?|passwords?|passwd|tokens?|keys?|private|users?|userdata|uploads|dumps?|backups?|saves?|keystore|id_rsa|certs?|certificates?|service[-_]?account|google-services|GoogleService-Info)(?:[._ -]|$)|\.(?:pem|pfx|p12|jks|cer|mobileprovision|sqlite\d*|db)$/i
+// Only the external review may descend into these modules, and only for source names.
+const moduleWord = /(^|[._ -])(?:saves?|backups?|users?|keys?|tokens?)(?=[._ -]|$)/gi
+const protectedFile = /\.(?:pem|key|pfx|p12|jks|cer|mobileprovision|sqlite\d*|db|keystore)(?:\.|$)/i
+export const reviewSource = /\.(?:dart|[cm]?[jt]sx?|gd|cs|cpp|c|lua|swift|kt|java|py|go|rs|php|rb)$/i
 const signals = {
   unity: /(?:^|\/)ProjectSettings\/(?:ProjectVersion\.txt|ProjectSettings\.asset)$|\.(?:unity|asmdef)$/i,
   godot: /(?:^|\/)project\.godot$|\.(?:tscn|gd|gdextension)$/i,
@@ -68,10 +72,13 @@ function scan(project, packageRoot, quick, groups) {
   const external = groups !== undefined
   const patterns = Object.entries(external ? {...signals, ...groups} : signals)
   const evidence = {}
+  const sourceOnly = new Set()
+  const sensitiveExamples = new Set()
   const skipped = { hidden: 0, sensitive: 0, generated: 0, links: 0, unreadable: 0, other: 0 }
   const git = { local: false, ancestor: false, nested: false }
   const limits = new Set()
-  const result = kind => ({ kind, evidence, git, skipped, limits: [...limits] })
+  const result = kind => ({ kind, evidence, git, skipped, limits: [...limits],
+    ...(external ? {sensitiveExamples:[...sensitiveExamples]} : {}) })
   let sameRoot
   try {
     if (!isAbsolute(project) || (!external && !isAbsolute(packageRoot))) throw new Error()
@@ -124,15 +131,18 @@ function scan(project, packageRoot, quick, groups) {
       }
       if (entries.some(e => e.isFile() && groups.roots.test(e.name))) {
         limits.add('Alt proje dosyaları atlandı. Gerekirse ayrı hedef seç.')
+        if (sourceOnly.has(folder)) continue
         const samples = evidence.subprojects ??= []
         if (samples.length < 24) samples.push(folder)
         continue
       }
     }
+    const restricted = sourceOnly.has(folder)
     for (const entry of entries) {
       const name = entry.name
       const path = folder ? folder + '/' + name : name
       if (external && entry.isDirectory() && /^rinplay$/i.test(name)) {
+        skipped.other++
         limits.add('RinPlay klasörü atlandı.')
         continue
       }
@@ -145,7 +155,27 @@ function scan(project, packageRoot, quick, groups) {
         continue
       }
       if (entry.isSymbolicLink()) { skipped.links++; continue }
-      if (sensitive.test(name)) { skipped.sensitive++; continue }
+      if (external && !folder && name === '.claude' && entry.isDirectory()) {
+        try {
+          const rules = lstatSync(join(project,name,'rules'),{throwIfNoEntry:false})
+          if (rules?.isDirectory()) (evidence.rules ??= []).push('.claude/rules')
+          if (rules?.isSymbolicLink()) skipped.links++
+        } catch { skipped.unreadable++ }
+      }
+      const flagged = sensitive.test(name)
+      if (external && (restricted || flagged || protectedFile.test(name))) {
+        if (protectedFile.test(name) || sensitive.test(name.replace(moduleWord,'$1module')) ||
+            (!entry.isDirectory() && !reviewSource.test(name))) {
+          skipped.sensitive++
+          // Show the type of omission without revealing a player's name or a secret path.
+          if (sensitiveExamples.size < 3) {
+            const module = path.match(/(?:^|\/)(saves?|backups?|tokens?|keys?|users?)\//i)?.[1]
+            if (module) sensitiveExamples.add(module + '/…')
+          }
+          continue
+        }
+        if (entry.isDirectory()) sourceOnly.add(path)
+      } else if (flagged) { skipped.sensitive++; continue }
       if (name.startsWith('.')) { skipped.hidden++; continue }
       if (entry.isDirectory()) {
         if (generated.test(name)) { skipped.generated++; continue }
@@ -155,19 +185,21 @@ function scan(project, packageRoot, quick, groups) {
       }
       if (!entry.isFile()) { skipped.other++; continue }
       for (const [group, pattern] of patterns) {
-        if (!pattern.test(path)) continue
+        const category = pattern.classify?.(path)
+        if (pattern.classify ? !category : !pattern.test(path)) continue
         if (projectSignals.has(group)) found = true
         if (quick) {
           if (found) return {kind:'existing', first:path, partial:true}
           continue
         }
-        const files = evidence[group] ??= []
+        const bucket = category ? (evidence[group] ??= {}) : evidence
+        const files = bucket[category || group] ??= []
         if (files.length < 24) files.push(path)
         else limits.add(group + ' için ilk 24 eşleşme gösteriliyor.')
       }
     }
     if (truncated) break
   }
-  if (Object.values(skipped).some(Boolean)) limits.add('Atlanan öğeler incelenmedi. Sayılar skipped alanında.')
+  if (!external && Object.values(skipped).some(Boolean)) limits.add('Atlanan öğeler incelenmedi. Sayılar skipped alanında.')
   return result(found ? 'existing' : occupied || git.ancestor || limits.size ? 'uncertain' : 'empty')
 }

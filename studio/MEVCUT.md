@@ -20,7 +20,10 @@ Oyunun açıkça seçilmiş kökünü doğrula. Genel incelemede RinPlay klasör
 node studio/kontrol.mjs --hedef "../Oyun" --incele
 ```
 
-Göreli yol komutu çalıştırdığın klasörden başlar. Araç en fazla 60.000 öğeyi, 32 klasör derinliğine kadar tarar. Her grupta en çok 24 aday toplar ve ilk üç örneği gösterir. Gizli klasörleri, tanınan hassas ve üretilmiş yolları, bağlantıları, RinPlay klasörünü ve tanınan alt projeleri atlar. Sadece kökteki `pubspec.yaml`, `package.json` ve tanınan yol haritalarının 128 KiB’ı aşmayan normal dosyalarını içerik için okur. Açık Markdown kutucuklarını ve `Open: görev`, `- **Open:** görev`, `**Open**: görev` satırlarını satır numarasıyla bildirir. Aynı satırı bir kez sayar. Kayıt ve devam akışında kaynak adaylarını ayrı toplar. Önce kodu izle, karar belgelerini ve testleri bağlam için kullan. Kaynak bulunamazsa belgeden uygulama davranışı çıkarma. Diğer bulgular adlara dayanır. Özel görev metinlerini, betikleri ve tam yolları rapora kopyalama.
+Göreli yol komutu çalıştırdığın klasörden başlar. Araç 60.000 öğe ve 32 klasör derinliğiyle sınırlıdır. Grup başına 24 aday toplar. Metinde genellikle ilk üç örnek, kayıt akışında sekiz aday ve açık işlerde 24 satır gösterilir. Komutun sonuna `--json` ekleyerek adayları, açık satırları, atlama nedenlerini ve öneriyi alabilirsin. `testsRun: false` oyun testlerinin çalıştırılmadığını belirtir.
+
+- Kayıt, yedek ve kullanıcı modüllerinde yalnız kaynak dosyası adlarını değerlendir. Kayıt adaylarını uygulama kodu, test, belge ve üretilmiş dosya sırasıyla incele. Gizli klasörlere ve bağlantılara girme. Araç `.claude/rules` için yalnız dizinin varlığını bildirir. Hassas yolları paylaşma. Atlanan modül örnekleri maskelidir.
+- Araç yalnız kökteki `pubspec.yaml`, `package.json` ve tanınan yol haritalarının 128 KiB’ı aşmayan normal dosyalarını içerik için okur. `- [ ]`, `1. [ ]`, `Open:`, `- **Open:**`, `TODO` ve `☐` görevlerini satır başına bir kez sayar. Görev metinlerini, betikleri ve tam yolları rapora kopyalama.
 
 Çıkış kodu `0` geliştirme izi, `2` boş veya belirsiz hedef, `1` geçersiz çağrı veya erişim sorunu bildirir. Alt projeler varsa bulguları birleştirme. Önce hangi bileşenin oyuna ait olduğunu doğrula. Node yoksa yalnız gerekli dosyaları elle incele. Kurulumsuz çalışırken diğer paket kayıtlarına, uygulama ve aktarım komutlarına başvurma.
 
@@ -62,7 +65,7 @@ Görsel çalışmadan önce sahibinin tasarım niyetini doğrula. [UYGULAMA.md](
 Ön inceleme çıktısı yalnız başlangıçtır. Geçerli proje talimatlarını, ürün kapsamını, mimari kararları ve açık işlerin güncel kod ve testlerle ilişkisini incele. Mevcut bir çözümü veya yol haritasındaki işi yeniden önerme. Bekleyen iş için hangi kanıtın hâlâ gerektiğini göster. Belgede işaretlenmiş bir maddeyi tek başına tamamlanmış sayma.
 
 1. **Bugün nasıl çalışıyor?** Oyuncunun amacını, temel akışı ve korunacak çalışan davranışı kısaca anlat.
-2. **Ne eksik?** Doğrulanmış farkları ve doğrulanamayan noktaları ayır. Her biri için göreli dosya ve sembol veya satır, oyuncuya etkisi ve varsa karşı kanıt ver. Test dosyası bulmak testin geçtiğini göstermez.
+2. **Ne eksik?** Doğrulanmış farkları ve doğrulanamayan noktaları ayır. Her biri için göreli dosya ve sembol veya satır, oyuncuya etkisi ve varsa karşı kanıt ver. Test dosyası bulmak testin geçtiğini göstermez. Hata iddialarında önkoşulu, tekrar adımlarını, beklenen ve gözlenen sonucu belirt. Aynı sürümde hatayı tekrarlayan test kanıtı varsa **doğrulandı**, karşı test iddiayı çürüttüyse **yanlış alarm**, diğer durumlarda **şüpheli** yaz. İlk incelemede test çalıştırma. Kanıt yoksa sonucu ayırt edecek en küçük testi tarif et.
 3. **Neler yapılabilir?** En fazla üç öncelikli öneri sun. Her biri için beklenen faydayı, riski ve sonucu nasıl sınayacağını yaz. Önce veri kaybı ve oyunu durduran sorunları değerlendir. Yeterli kanıt yoksa ilk öneri doğrulama olsun.
 4. **İlk adım** olarak tek bir öneriyle bitir. Değişiklik gerekmiyorsa gerekçesini ver. Uygulama onayı isteme, plan numarası verme, kayıt oluşturma.
 

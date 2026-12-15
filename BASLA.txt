@@ -7,6 +7,8 @@ Oyuna dosya eklemeden ön inceleme için RinPlay klasöründe çalıştır. Örn
 
    node studio/kontrol.mjs --hedef "../Oyun" --incele
 
+Yapılandırılmış çıktı için komutun sonuna --json ekle. Rapor atlanan öğeleri nedenlerine göre sayar.
+
 Kod, test ve oyuncu akışının birlikte değerlendirilmesi için RinPlay/AGENTS.md dosyasını sohbete ekle ve “RinPlay ../Oyun projesini kurmadan incele” yaz. Sonuç sohbette kalır.
 
 İLK KURULUM

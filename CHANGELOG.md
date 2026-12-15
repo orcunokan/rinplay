@@ -6,7 +6,12 @@ RinPlay'in kullanıcılara ve katkı verenlere yansıyan değişikliklerini bura
 
 ### Düzeltildi
 
-- Kurulumsuz inceleme yol haritasındaki düz ve kalın `Open:` satırlarını da sayar. Kayıt ve devam önerisinde kaynak dosyaları karar belgelerinden önce gelir.
+- Kurulumsuz inceleme kayıt ve yedekleme kodunu veri dosyalarından ayırır. Adayları kaynak, test, belge ve üretilmiş dosya sırasıyla gösterir.
+- Yol haritasında `Open:`, `TODO`, `☐` ve numaralı açık kutucuklar da sayılır.
+
+### Eklendi
+
+- `--incele --json` çıktısı, atlama nedenleri, maskeli klasör örnekleri, `.claude/rules` varlık kontrolü ve macOS üzerinde otomatik testler.
 
 ## [0.2.0](https://github.com/orcunokan/rinplay/releases/tag/v0.2.0) · 2026-12-15
 
