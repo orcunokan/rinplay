@@ -22,6 +22,8 @@ node studio/kontrol.mjs --hedef "../Oyun" --incele
 
 Terminalde teknoloji işaretlerini, proje kurallarının ve testlerin konumlarını, yol haritasındaki açık kutucukların satırlarını ve doğrulanacak noktaları görürsün. Komut dosya yazmaz, betik veya test çalıştırmaz. [Kapsam ve sınırlar](studio/MEVCUT.md)
 
+Kaynak dalındaki güncelleme `Open:` ve `- **Open:**` satırlarını da tanır. Kayıt ve devam incelemesinde ilk öneri için ilgili kaynak dosyasını önceliklendirir. Bu iki düzeltme 0.2.0 ZIP’inde yok.
+
 Daha ayrıntılı değerlendirme için RinPlay klasöründe Codex veya Claude Code’a **RinPlay ../Oyun projesini kurmadan incele. Ne çalışıyor, neler eksik, ilk neyi önerirsin?** yaz. Ajan ilgili belgeleri, oyuncu akışını, kodu ve testleri karşılaştırıp sohbette yanıtlar. Oyun klasörüne hiçbir şey kopyalaman gerekmez.
 
 ## Kurulum
@@ -127,6 +129,8 @@ node studio/kontrol.mjs --hedef "../Game" --incele
 ```
 
 The terminal report lists technology signals, locations of project rules and tests, open Markdown task references and questions to verify. It writes no files and runs no project scripts or tests. [Scope and limits](studio/MEVCUT.md)
+
+The updated source also recognizes `Open:` and `- **Open:**` lines. For save and resume flows it prioritizes an implementation file as the starting point. These fixes are not in the 0.2.0 ZIP.
 
 For a deeper review, open the RinPlay folder in Codex or Claude Code and ask **RinPlay ../Game projesini kurmadan incele.** The agent compares documentation, player flows, code and tests in chat. No files need to be copied into the game.
 

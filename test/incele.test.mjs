@@ -87,7 +87,7 @@ test('excludes package records, nested repositories, ignored trees, links and pr
   assert.match(out,/Godot/)
   assert.match(out,/İç içe Git deposu/)
   assert.match(out,/TODO.md içeriği güvenle okunamadı/)
-  assert.doesNotMatch(out,/ROADMAP|main.dart|package.json|credentials|İşaretlenmemiş/)
+  assert.doesNotMatch(out,/ROADMAP|main.dart|package.json|credentials|Açık görevler/)
 })
 
 test('uses only an explicit review target and refuses links, RinPlay itself and extra actions',t=>{
@@ -121,7 +121,7 @@ test('handles non-Flutter Dart, malformed manifests and oversized documents',t=>
   assert.match(result,/Dart \(pubspec.yaml\)/)
   assert.match(result,/çözümlenemedi/)
   assert.match(result,/128 KiB/)
-  assert.doesNotMatch(result,/Flutter|İşaretlenmemiş/)
+  assert.doesNotMatch(result,/Flutter|Açık görevler/)
 })
 
 test('a separate tool package does not supply the game tests or mask its root',t=>{
@@ -147,4 +147,37 @@ test('portable review never reads saved state or creates a plan, even inside its
   assert.match(result,/Unity/)
   assert.doesNotMatch(result,/STATE|AKTIF|RinPlay\//)
   assert.deepEqual(snapshot(),before)
+})
+
+test('counts Open labels and checkboxes once, excluding examples and completed work',t=>{
+  const {add,run,snapshot} = fixture(t)
+  add('project.godot')
+  add('docs/ROADMAP.md',[
+    'Open: undisclosed', '- **Open:** undisclosed', '- [ ] Open: undisclosed',
+    '- [x] Open: closed', '~~~md', 'Open: example', '~~~', 'Reopen: ignored',
+    'Open:', 'text Open: ignored', '- **Open:**', '* **OPEN**: undisclosed'
+  ].join('\r\n'))
+  const before = snapshot()
+  const out = run()
+  assert.match(out,/Açık görevler \(4\)/)
+  assert.match(out,/docs\/ROADMAP.md:1, docs\/ROADMAP.md:2, docs\/ROADMAP.md:3/)
+  assert.deepEqual(snapshot(),before)
+})
+
+test('prefers persistence implementation even beyond the document sample',t=>{
+  const {add,run} = fixture(t)
+  for (let i=0;i<30;i++) add('docs/adr/'+i+'-persistence.md')
+  add('test/persistence_test.dart')
+  add('lib/persistence/model.g.dart')
+  add('lib/core/persistence/store.dart')
+  const out = run()
+  assert.match(out,/Kayıt ve devam adayları • lib\/core\/persistence\/store.dart/)
+  assert.match(out,/Öneri • lib\/core\/persistence\/store.dart/)
+})
+
+test('a decision document alone cannot stand in for a persistence implementation',t=>{
+  const {add,run} = fixture(t)
+  add('main.gd')
+  add('docs/adr/storage.md')
+  assert.doesNotMatch(run(),/Öneri • .*\.md/)
 })

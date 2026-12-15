@@ -5,6 +5,13 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { localFile, packageRoot, portable } from './yollar.mjs'
 import { reviewInventory } from './envanter.mjs'
 
+const persistence = /(?:^|[./_-])(?:saved?|storage|persistence|resume|checkpoint|progress|autosave)(?:[./_-]|$)/i
+function persistenceSource(path) {
+  return persistence.test(path) &&
+    /\.(?:dart|[cm]?[jt]sx?|gd|cs|cpp|c|lua|swift|kt|java|py|go|rs|php|rb)$/i.test(path) &&
+    !/(?:^|\/)(?:docs?|adr|__tests__|tests?|specs?|e2e|androidTest)\/|[._-](?:tests?|spec|g|freezed|generated|d)\.|Tests?\.[^.]+$/i.test(path)
+}
+
 // Keep these samples independent of the general inventory's first 24 documents.
 const groups = {
   rules: /^(?:AGENTS|CLAUDE|CONTRIBUTING)\.md$/i,
@@ -13,7 +20,8 @@ const groups = {
   roadmap: /^(?:docs?\/)?(?:ROADMAP|TODO|BACKLOG|YOL[-_]HAR[Iİ]TASI)\.md$/i,
   locks: /^(?:pubspec\.lock|package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|Packages\/packages-lock\.json)$/i,
   entry: /(?:^|\/)(?:main\.(?:dart|[jt]sx?|gd|cpp)|index\.html|App\.[jt]sx?|AppDelegate\.swift|MainActivity\.kt|[^/]+\.(?:tscn|unity))$/i,
-  persistence: /(?:^|[./_-])(?:save[d]?|storage|persistence|resume|checkpoint|progress|autosave)(?:[./_-]|$)/i,
+  persistence,
+  persistenceSource: {test:persistenceSource},
   performance: /(?:^|[./_-])(?:benchmark[s]?|perf|performance|profiling|jank|fps)(?:[./_-]|$)/i,
   roots: /(?:^|\/)(?:pubspec\.yaml|package\.json|project\.godot|[^/]+\.uproject|ProjectSettings\/ProjectVersion\.txt)$/i
 }
@@ -71,6 +79,13 @@ function technologies(root, evidence, limits) {
   return items
 }
 
+function isOpenItem(line) {
+  const item = line.trim()
+  if (/^[-*+]\s+\[ \]\s+\S/.test(item)) return true
+  const label = item.replace(/^[-*+]\s+/,'')
+  return /^(?:open:|\*\*open:\*\*|\*\*open\*\*:)\s+\S/i.test(label)
+}
+
 function openItems(root, files, limits) {
   const refs = []
   for (const file of files) {
@@ -80,7 +95,7 @@ function openItems(root, files, limits) {
       const marker = line.match(/^\s*(```+|~{3,})/)?.[1]
       if (marker && !fence) fence = marker
       else if (fence && marker?.startsWith(fence)) fence = ''
-      else if (!fence && /^\s*[-*+]\s+\[ \]\s+\S/.test(line)) refs.push(file + ':' + (i+1))
+      else if (!fence && isOpenItem(line)) refs.push(file + ':' + (i+1))
     }
   }
   return refs
@@ -114,23 +129,24 @@ export function review(path) {
     show('Ürün ve tasarım',e.product)
     show('Mimari ve kararlar',e.decisions)
     show('Yol haritası',e.roadmap)
-    show('İşaretlenmemiş görevler (' + open.length + ')',open)
+    show('Açık görevler (' + open.length + ')',open)
     show('Bağımlılık kilitleri',e.locks)
     show('Giriş ve sahne adayları',e.entry)
     show('Test adayları',e.tests)
-    show('Kayıt ve devam adayları',e.persistence)
+    show('Kayıt ve devam adayları',e.persistenceSource ?? e.persistence)
     show('Performans adayları',e.performance)
     output.push('', 'Doğrulanacak noktalar')
     if (!e.rules && !e.product && !e.decisions)
       output.push('Ürün hedefi ve geliştirme kuralları bilinen belge adlarından doğrulanamadı.')
-    if (open.length) output.push('Açık kutucuklar güncel olmayabilir. Görevleri kod ve testlerle karşılaştır.')
+    if (open.length) output.push('Görevlerin hâlâ açık olup olmadığını kod ve testlerle karşılaştır.')
     if (!e.tests) output.push('Test dosyası örneği bulunamadı. Diğer test konumlarını ve son sonuçları doğrula.')
     if (e.persistence) output.push('Kesinti sonrası ilerlemeyi ve aynı sonucun iki kez işlenmediğini doğrula.')
     output.push(e.performance ? 'Ölçümlerin cihazını, sürümünü ve koşullarını karşılaştır.' :
       'Performans ölçümü dosya adlarından doğrulanamadı. Varsa cihaz raporunu incele.')
     let next = 'İlk oyuncu eylemini, sonucu ve kesinti sonrası dönüşü izle.'
     if (open.length) next = open[0] + ' satırındaki işin hâlâ açık olup olmadığını doğrula.'
-    if (e.persistence) next = e.persistence[0] + ' üzerinden kayıttan yeniden açılışa giden yolu izle.'
+    if (e.persistenceSource) next = e.persistenceSource[0] + ' üzerinden kayıttan yeniden açılışa giden yolu izle.'
+    else if (e.persistence) next = 'Kayıt ve geri yükleme işlemlerinin kaynak kodundaki yerini doğrula.'
     output.push('Öneri • ' + next)
   }
   const omitted = Object.values(skipped).reduce((sum,n) => sum+n,0)
